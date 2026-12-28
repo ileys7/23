@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Widget_RoomInfo.uss" />
+    <ui:VisualElement class="room-detail-card">
+        <ui:VisualElement class="room-detail-title-row">
+            <ui:Label text="방 이름" name="label_name" class="room-detail-name" />
+            <ui:Label text="대기" name="label_state" class="room-detail-state" />
+        </ui:VisualElement>
+        <ui:Label text="훈련 · 난이도" name="label_training" class="room-detail-training" />
+        <ui:VisualElement class="room-detail-metrics">
+            <ui:VisualElement class="room-detail-metric">
+                <ui:Label text="참가자" class="metric-caption" />
+                <ui:Label text="0명" name="label_user_num" class="metric-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="room-detail-metric metric-last">
+                <ui:Label text="준비 상태" class="metric-caption" />
+                <ui:Label text="준비 0/0" name="label_readiness" class="metric-value readiness-value" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="room-detail-actions">
+            <ui:Button text="시작" name="button_training" class="training-action" />
+            <ui:Button text="방 삭제" name="button_remove" class="danger-action" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

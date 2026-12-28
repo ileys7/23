@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement style="flex-grow: 1; background-color: rgb(56, 56, 56); align-items: center; justify-content: center;">
+        <ui:Button text="관리자 시작" parse-escape-sequences="true" display-tooltip-when-elided="true" name="button_start" style="width: 500px; height: 400px; -unity-font-definition: url(&quot;project://database/Assets/07.OtherAssets/Font/NanumGothicBold%20SDF.asset?fileID=11400000&amp;guid=834b0a2b8a83d1049afb585643270ae9&amp;type=2#NanumGothicBold SDF&quot;); font-size: 57px; background-image: url(&quot;project://database/Assets/06.Graphics/UI/MainMenu/04_button_connect.png?fileID=21300000&amp;guid=4a0ca7f31567075439d76c6482880615&amp;type=3#04_button_connect&quot;); background-color: rgba(0, 0, 0, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;" />
+        <ui:VisualElement style="flex-grow: 0; flex-direction: row; align-self: auto; align-items: auto; justify-content: flex-start; -unity-font-definition: url(&quot;project://database/Assets/07.OtherAssets/Font/NanumGothicBold%20SDF.asset?fileID=11400000&amp;guid=834b0a2b8a83d1049afb585643270ae9&amp;type=2#NanumGothicBold SDF&quot;); font-size: 34px; margin-top: 20px; display: none;">
+            <ui:DropdownField label="마이크" name="dropdown_mic" style="width: 1000px; color: rgb(255, 255, 255);" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

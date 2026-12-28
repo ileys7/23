@@ -1,0 +1,99 @@
+.room-card {
+    height: 126px;
+    margin-bottom: 10px;
+}
+
+.room-card-button {
+    flex-grow: 1;
+    padding: 14px;
+    margin: 0;
+    background-color: rgb(255, 255, 255);
+    color: rgb(31, 41, 55);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 5px;
+    border-top-color: rgb(226, 232, 240);
+    border-right-color: rgb(226, 232, 240);
+    border-bottom-color: rgb(226, 232, 240);
+    border-left-color: rgb(59, 130, 246);
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    -unity-font-definition: url("project://database/Assets/07.OtherAssets/Font/NanumGothicBold%20SDF.asset");
+}
+
+.room-card-button:hover {
+    background-color: rgb(248, 250, 252);
+}
+
+.room-card-button.room-card-progress {
+    border-left-color: rgb(34, 197, 94);
+}
+
+.room-card-button.room-card-paused {
+    border-left-color: rgb(245, 158, 11);
+}
+
+.room-card-top,
+.room-card-bottom {
+    flex-direction: row;
+    align-items: center;
+}
+
+.room-name {
+    flex-grow: 1;
+    font-size: 22px;
+    color: rgb(17, 24, 39);
+    -unity-text-align: middle-left;
+}
+
+.room-state {
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    background-color: rgb(219, 234, 254);
+    color: rgb(30, 64, 175);
+    font-size: 14px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.room-training {
+    margin-top: 7px;
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: rgb(75, 85, 99);
+    -unity-text-align: middle-left;
+}
+
+.room-readiness {
+    flex-grow: 1;
+    font-size: 14px;
+    color: rgb(185, 28, 28);
+    -unity-text-align: middle-left;
+}
+
+.room-readiness.ready {
+    color: rgb(21, 128, 61);
+}
+
+.room-people-badge {
+    flex-direction: row;
+    align-items: baseline;
+}
+
+.room-people-count {
+    font-size: 19px;
+    color: rgb(17, 24, 39);
+}
+
+.room-people-unit {
+    margin-left: 2px;
+    font-size: 13px;
+    color: rgb(107, 114, 128);
+}

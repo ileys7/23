@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="UI_AdminMain" src="project://database/Assets/08.UI/Admin/UI_AdminMain.uxml?fileID=9197481963319205126&amp;guid=128fb445f019846458d373091634843a&amp;type=3#UI_AdminMain" />
+    <ui:Template name="UI_AdminStart" src="project://database/Assets/08.UI/Admin/UI_AdminStart.uxml?fileID=9197481963319205126&amp;guid=e3784e274da9bf54493e8c26e5ff64ae&amp;type=3#UI_AdminStart" />
+    <ui:Template name="UI_RoomCreate" src="project://database/Assets/08.UI/Admin/UI_RoomCreate.uxml?fileID=9197481963319205126&amp;guid=f62c3834270a6e740b293471fc4e3a03&amp;type=3#UI_RoomCreate" />
+    <ui:Instance template="UI_AdminMain" name="UI_AdminMain" style="position: absolute; width: 100%; height: 100%;" />
+    <ui:Instance template="UI_AdminStart" name="UI_AdminStart" style="width: 100%; height: 100%; position: absolute;" />
+    <ui:Instance template="UI_RoomCreate" name="UI_RoomCreate" style="position: absolute; width: 100%; height: 100%;" />
+</ui:UXML>

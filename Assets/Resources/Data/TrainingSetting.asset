@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66f3c34c23fc927428ca8459594b8353, type: 3}
+  m_Name: TrainingSetting
+  m_EditorClassIdentifier: 
+  _trainingDataList:
+  - _trainingType: 1
+    _scene:
+      sceneAsset: {fileID: 102900000, guid: 5f212edf68f83614287df291a942ab18, type: 3}
+      sceneAssetGuidHex: 5f212edf68f83614287df291a942ab18
+    _trainingName: "\uC57C\uBC14\uC704"
+    _trainingImage: {fileID: 21300000, guid: 159f0b3d1b1f3324da0c38814fbdef18, type: 3}
+    _startMessage: "\uAD6C\uC2AC\uC774 \uC788\uB294 \uACF3\uC744 \uC798 \uBCF4\uACE0
+      \uC5B4\uB514\uC5D0 \uC788\uB294\uC9C0 \uC885\uC774\uCEF5\uC744 \uB4E4\uC5B4\uC11C
+      \uCC3E\uC544\uBCF4\uC138\uC694."
+    _startVoice: {fileID: 8300000, guid: 69872416b5f518347a9cda28a40de23c, type: 3}
+    _bgm: {fileID: 8300000, guid: 729579796f19fac4c9a7261be7234d23, type: 3}
+    _trainingCount: 10
+    _questionPerScore: 1
+  - _trainingType: 2
+    _scene:
+      sceneAsset: {fileID: 102900000, guid: 21cdf5a7ca6909f4ea5a3669a905f3fd, type: 3}
+      sceneAssetGuidHex: 21cdf5a7ca6909f4ea5a3669a905f3fd
+    _trainingName: "\uADF8\uB9BC\uD37C\uC990"
+    _trainingImage: {fileID: 21300000, guid: ae4352261907f7949ab67e13d17813be, type: 3}
+    _startMessage: "\uC67C\uCABD \uADF8\uB9BC\uC744 \uC798 \uBCF4\uACE0 \uC624\uB978\uCABD\uC758
+      \uC870\uAC01\uB09C \uD37C\uC990\uC744 \uC190\uC73C\uB85C \uC7A1\uC544\uC11C
+      \uC67C\uCABD \uADF8\uB9BC\uACFC \uB611\uAC19\uC774 \uB9DE\uCDB0 \uBCF4\uC138\uC694."
+    _startVoice: {fileID: 8300000, guid: c20d1e7bb61e86c4d9665c0932e49598, type: 3}
+    _bgm: {fileID: 8300000, guid: dff6a24be7f3ea347b1854028ca76b76, type: 3}
+    _trainingCount: 10
+    _questionPerScore: 1
+  - _trainingType: 3
+    _scene:
+      sceneAsset: {fileID: 102900000, guid: e7d123097fe2fcb4dbdfd512f73830cc, type: 3}
+      sceneAssetGuidHex: e7d123097fe2fcb4dbdfd512f73830cc
+    _trainingName: "\uC720\uB9AC\uB2E6\uAE30"
+    _trainingImage: {fileID: 21300000, guid: 68d66e4cca7dd7049b6def0fbe5a7dcf, type: 3}
+    _startMessage: "\uBD84\uBB34\uAE30\uC640 \uC2A4\uD3F0\uC9C0\uB97C \uC774\uC6A9\uD558\uC5EC
+      \uC720\uB9AC\uB97C \uB2E6\uC544 \uBCF4\uC138\uC694."
+    _startVoice: {fileID: 0}
+    _bgm: {fileID: 0}
+    _trainingCount: 1
+    _questionPerScore: 0

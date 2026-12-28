@@ -1,0 +1,159 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3607269529085093113
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3607269529085093112}
+  - component: {fileID: 4842281162338406348}
+  m_Layer: 0
+  m_Name: MealPreparation
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3607269529085093112
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3607269529085093113}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4842281162338406348
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3607269529085093113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d5e07f1ef3fc95489ab1d1f271a6c02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _trainingName: "\uC2DD\uC0AC \uC900\uBE44"
+  _trainingMessage: "\uBCF4\uAE30\uC758 \uC870\uB9AC\uBC95\uC744 \uBCF4\uACE0 \uD544\uC694\uD55C
+    \uC694\uB9AC \uC7AC\uB8CC\uB97C \uB0C9\uC7A5\uACE0\uC5D0\uC11C \uAEBC\uB0B4 \uC54C\uB9DE\uB294
+    \uC870\uB9AC\uAE30\uAD6C\uC5D0 \uB123\uC5B4\uBCF4\uC138\uC694."
+  _trainingCount: 1
+  _trainingVoice: {fileID: 8300000, guid: e3ba8beefbd77024dbcf6e1116b60556, type: 3}
+  _fryingPanTrigger: {fileID: 0}
+  _bowlTrigger: {fileID: 0}
+  _potTrigger: {fileID: 0}
+  _refrigeratorDoor: {fileID: 0}
+  _refrigeratorDoorTween: {fileID: 0}
+  _audio_DoorOpenVoice: {fileID: 8300000, guid: d6a5cd4b258759b4bbb704d9a7179b70, type: 3}
+  _audio_refrigeratorDoor: {fileID: 8300000, guid: 055c4f063f343de4891c4115c7f269c9, type: 3}
+  _audio_bake: {fileID: 8300000, guid: e8166f8ee6a7f664e8d12f1090aeb237, type: 3}
+  _audio_salad: {fileID: 8300000, guid: 39efb1873a381254998ea658ecbca0d1, type: 3}
+  _audio_boil: {fileID: 8300000, guid: 87dcc6dad5e44cd409d391331af625b3, type: 3}
+  _ingredientList:
+  - _type: 0
+    _trainingObject: {fileID: 0}
+  - _type: 1
+    _trainingObject: {fileID: 0}
+  - _type: 2
+    _trainingObject: {fileID: 0}
+  - _type: 3
+    _trainingObject: {fileID: 0}
+  - _type: 4
+    _trainingObject: {fileID: 0}
+  - _type: 5
+    _trainingObject: {fileID: 0}
+  - _type: 6
+    _trainingObject: {fileID: 0}
+  - _type: 7
+    _trainingObject: {fileID: 0}
+  - _type: 8
+    _trainingObject: {fileID: 0}
+  - _type: 9
+    _trainingObject: {fileID: 0}
+  - _type: 10
+    _trainingObject: {fileID: 0}
+  - _type: 11
+    _trainingObject: {fileID: 0}
+  - _type: 12
+    _trainingObject: {fileID: 0}
+  - _type: 13
+    _trainingObject: {fileID: 0}
+  - _type: 14
+    _trainingObject: {fileID: 0}
+  - _type: 15
+    _trainingObject: {fileID: 0}
+  - _type: 16
+    _trainingObject: {fileID: 0}
+  - _type: 17
+    _trainingObject: {fileID: 0}
+  _receipePropertyList:
+  - _receipeName: "\uAC10\uC790\uBCF6\uC74C"
+    _cookingType: 0
+    _ingredients: 0000000010000000010000000d000000
+  - _receipeName: "\uC591\uD30C\uBCF6\uC74C"
+    _cookingType: 0
+    _ingredients: 0400000010000000010000000e000000
+  - _receipeName: "\uC57C\uCC44\uBCF6\uC74C"
+    _cookingType: 0
+    _ingredients: 00000000040000000200000010000000010000000e000000
+  - _receipeName: "\uC18C\uC2DC\uC9C0 \uBCF6\uC74C"
+    _cookingType: 0
+    _ingredients: 0a0000001000000001000000030000000d000000
+  - _receipeName: "\uB3FC\uC9C0\uACE0\uAE30 \uBCF6\uC74C"
+    _cookingType: 0
+    _ingredients: 07000000010000000e0000000c00000004000000
+  - _receipeName: "\uB2ED\uBCF6\uC74C"
+    _cookingType: 0
+    _ingredients: 0800000010000000010000000e00000003000000
+  - _receipeName: "\uC18C\uACE0\uAE30 \uBD88\uACE0\uAE30"
+    _cookingType: 0
+    _ingredients: 0600000001000000040000000c00000011000000
+  - _receipeName: "\uACC4\uB780 \uD6C4\uB77C\uC774"
+    _cookingType: 1
+    _ingredients: 0900000010000000020000000d000000
+  - _receipeName: "\uC57C\uCC44 \uC0D0\uB7EC\uB4DC"
+    _cookingType: 1
+    _ingredients: 000000000400000002000000110000000d000000
+  - _receipeName: "\uAC10\uC790 \uC0D0\uB7EC\uB4DC"
+    _cookingType: 1
+    _ingredients: 00000000020000000d00000009000000
+  - _receipeName: "\uB450\uBD80 \uC0D0\uB7EC\uB4DC"
+    _cookingType: 1
+    _ingredients: 050000000d0000000e00000011000000
+  - _receipeName: "\uC721\uD68C"
+    _cookingType: 1
+    _ingredients: 0600000009000000010000001100000003000000
+  - _receipeName: "\uC0DD\uB450\uBD80"
+    _cookingType: 2
+    _ingredients: 050000000e00000001000000110000000300000004000000
+  - _receipeName: "\uB41C\uC7A5\uCC0C\uAC8C"
+    _cookingType: 2
+    _ingredients: 0b0000000f00000005000000010000000300000000000000
+  - _receipeName: "\uC18C\uACE0\uAE30 \uAD6D"
+    _cookingType: 2
+    _ingredients: 060000000f0000000e000000040000000c000000
+  - _receipeName: "\uAC10\uC790 \uAD6D"
+    _cookingType: 2
+    _ingredients: 000000000f0000000e00000004000000
+  - _receipeName: "\uB450\uBD80\uAD6D"
+    _cookingType: 2
+    _ingredients: 050000000f0000000e0000000900000011000000
+  - _receipeName: "\uB3FC\uC9C0 \uCC0C\uAC8C"
+    _cookingType: 2
+    _ingredients: 070000000f0000000e0000000c00000003000000
+  - _receipeName: "\uACC4\uB780\uAD6D"
+    _cookingType: 2
+    _ingredients: 09000000040000000e00000011000000
+  - _receipeName: "\uB3FC\uC9C0\uACE0\uAE30 \uC218\uC721"
+    _cookingType: 2
+    _ingredients: 070000000f0000000e000000040000000b000000

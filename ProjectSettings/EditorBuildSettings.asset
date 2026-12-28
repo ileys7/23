@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 0
+    path: Assets/01.Scenes/WebRTC/Server.unity
+    guid: cb92c68bbfce1a74484fd38bf20a3eb4
+  - enabled: 1
+    path: Assets/01.Scenes/WebRTC/Client.unity
+    guid: 21801d1938f079b4cbd9cb2ad5b2561e
+  - enabled: 1
+    path: Assets/01.Scenes/WebRTC/ClientTest.unity
+    guid: aa21412aa568826479a79d69b03a9b7f
+  - enabled: 1
+    path: Assets/01.Scenes/Production/00.Start.unity
+    guid: 033db72ca07dea74ebb4f4fc4fd65a78
+  - enabled: 1
+    path: Assets/01.Scenes/Production/09.PicturePuzzle.unity
+    guid: 21cdf5a7ca6909f4ea5a3669a905f3fd
+  - enabled: 1
+    path: Assets/01.Scenes/Production/08.CupsAndBalls.unity
+    guid: 5f212edf68f83614287df291a942ab18
+  - enabled: 1
+    path: Assets/01.Scenes/Production/10.CleanWindow.unity
+    guid: e7d123097fe2fcb4dbdfd512f73830cc
+  - enabled: 0
+    path: Assets/RemoteLectureSystem/Example/Scenes/ServerTest.unity
+    guid: b0986a3522df42c4eba02bd7e409dda3
+  - enabled: 0
+    path: Assets/RemoteLectureSystem/Example/Scenes/ClientTest.unity
+    guid: b99acfa40758e994e8502ee4fe059a17
+  - enabled: 0
+    path: "Assets/Samples/Meta XR Interaction \u200BSDK/69.0.2/Example Scenes/UISetExamples.unity"
+    guid: 07e3686372a704147b219707ee3c6f62
+  - enabled: 0
+    path: Assets/RemoteLectureSystem/Example/Scenes/ClientTestVR.unity
+    guid: c12b74ba46f1f8f42a42114c1e304a3a
+  - enabled: 0
+    path: "Assets/Samples/Meta XR Interaction \u200BSDK/69.0.2/Example Scenes/TouchGrabExamples.unity"
+    guid: ade7d3882b4495145a8fe79f5624beab
+  m_configObjects:
+    Unity.XR.Oculus.Settings: {fileID: 11400000, guid: fbb682d865eb9424e95db877978b40d8,
+      type: 2}
+    UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: bc5ed0ff46863204d9dba1e9b7fd2546,
+      type: 2}
+    com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: 5dd22b2a0ff2c4d40b986176ef08e759,
+      type: 2}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 98e69e0cdf6d92447a58056b65dea326,
+      type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 713ff7449394fe94eb4a64408bb3fa24,
+      type: 2}
+  m_UseUCBPForAssetBundles: 0

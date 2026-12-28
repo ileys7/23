@@ -1,0 +1,37 @@
+﻿public enum EProtocol : short
+{
+    SC_REQ_USER_INFO,
+    CS_ACK_USER_INFO,
+    SC_SND_ROOM_INFO,
+    CS_REQ_ENTER_ROOM,
+    SC_ACK_ENTER_ROOM,
+    SC_SND_ROOM_REMOVED,
+    CS_SND_ROOM_EXIT,
+    SC_REQ_TRAINING_START,
+    
+    CS_SND_SCORE_CHANGED,
+    CS_SND_COUNT_CHANGED,
+
+    SC_REQ_TRAINING_PAUSE,
+    SC_REQ_TRAINING_RESUME,
+    SC_REQ_TRAINING_END,
+
+    CS_SND_TRAINING_STATUS,
+
+    CS_SND_DEVICE_IDENTITY,
+
+    SC_SND_TRAINING_RECOVERY,
+
+    SC_SND_MANAGED_USER_LIST,
+    CS_REQ_SELECT_MANAGED_USER,
+    SC_ACK_SELECT_MANAGED_USER,
+    SC_SND_ADMIN_ROOM_ASSIGNMENT
+}
+
+public enum EManagedUserSelectionResult
+{
+    Success,
+    InvalidUser,
+    AlreadyActive,
+    Locked
+}

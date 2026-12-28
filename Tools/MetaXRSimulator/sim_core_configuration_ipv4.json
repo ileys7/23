@@ -1,0 +1,21 @@
+{
+  "use_batch_mode": false,
+  "log_location": "meta_xrsim.log",
+  "app_anchor_data": "anchors/app_anchors.json",
+  "tracking": {
+    "data_replay_method": "single",
+    "movement": { "default": "tracking/body_eye_face_default.proto.bin" },
+    "hand": {
+      "joints_path": { "default": "tracking/hand_frames_IsdkRayForward.json", "poke": "tracking/hand_frames_IsdkPoke.json", "pinch": "tracking/hand_frames_IsdkPinch.json", "grab": "tracking/hand_frames_IsdkGrab.json", "sidefist": "tracking/hand_frames_IsdkSideFist.json" },
+      "mesh_path": "tracking/HandMeshesData_Valid.json"
+    }
+  },
+  "ses_texture_format": "gpu_handle",
+  "ses_passthrough_resolution": { "width": 1024, "height": 1024 },
+  "ses_protocol_version": "v2",
+  "userid_source_type": "generated",
+  "use_legacy_input": false,
+  "device_profile": "Meta Quest 3",
+  "frontend_addr": "127.0.0.1:33794",
+  "use_offscreen_mode": true
+}

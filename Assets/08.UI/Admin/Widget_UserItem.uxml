@@ -1,0 +1,44 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="card" style="flex-grow: 1; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; width: 400px; height: 445px; padding-top: 2px; padding-right: 2px; padding-bottom: 2px; padding-left: 2px;">
+        <ui:VisualElement name="screen" style="flex-grow: 1; background-color: rgb(255, 255, 255); background-image: none; align-items: center; justify-content: center;">
+            <ui:Label text="사용자" name="label_compact_name" style="display: none; flex-grow: 1; align-self: stretch; -unity-text-align: middle-center; font-size: 24px; -unity-font-definition: url(&quot;project://database/Assets/07.OtherAssets/Font/NanumGothicBold%20SDF.asset?fileID=11400000&amp;guid=834b0a2b8a83d1049afb585643270ae9&amp;type=2#NanumGothicBold SDF&quot;); background-color: rgb(47, 186, 223); color: rgb(255, 255, 255);" />
+        </ui:VisualElement>
+        <ui:VisualElement name="details" style="flex-grow: 0; height: 205px; flex-direction: row; -unity-font-definition: url(&quot;project://database/Assets/07.OtherAssets/Font/NanumGothicBold%20SDF.asset?fileID=11400000&amp;guid=834b0a2b8a83d1049afb585643270ae9&amp;type=2#NanumGothicBold SDF&quot;); background-color: rgb(47, 186, 223); align-items: center; justify-content: space-between; background-image: url(&quot;project://database/Assets/06.Graphics/UI/MainMenu/Skill_button.png?fileID=21300000&amp;guid=907890da2a606dd4e828aa7d7edc0c19&amp;type=3#Skill_button&quot;); padding-top: 5px; padding-right: 8px; padding-bottom: 5px; padding-left: 8px;">
+            <ui:VisualElement style="flex-grow: 0; width: 205px;">
+                <ui:Label text="사용자" name="label_name" style="font-size: 20px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+                <ui:VisualElement style="display: none; flex-grow: 1; flex-direction: row;">
+                    <ui:Label text="0" name="label_age" style="font-size: 16px; margin-top: 0; margin-right: 5px; margin-bottom: 0; margin-left: 0;" />
+                    <ui:Label text="성별" name="label_gender" style="font-size: 16px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+                </ui:VisualElement>
+                <ui:Label text="장치: 확인 중" name="label_device" style="font-size: 14px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+                <ui:Label text="ID: 확인 중" name="label_device_id" style="font-size: 12px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+                <ui:VisualElement style="flex-direction: row; align-items: center;">
+                    <ui:TextField name="field_device_alias" style="width: 135px; font-size: 12px;" />
+                    <ui:Button text="별칭 저장" name="button_save_device_alias" style="width: 66px; height: 28px; font-size: 11px;" />
+                </ui:VisualElement>
+                <ui:Label text="선택 사용자: Quest 선택 대기" name="label_assigned_user" tooltip="Quest에서 선택해 고정된 사용자" style="width: 200px; font-size: 11px; -unity-font-style: bold; overflow: hidden;" />
+                <ui:VisualElement style="display: none; flex-direction: row; align-items: center;">
+                    <ui:DropdownField name="dropdown_assigned_user" style="width: 135px; font-size: 12px;" />
+                    <ui:Button text="사용자 배정" name="button_assign_user" style="width: 66px; height: 28px; font-size: 11px;" />
+                </ui:VisualElement>
+                <ui:Label text="상태: 대기중" name="label_state" style="font-size: 16px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+                <ui:Label text="연결: 연결 중" name="label_connection_health" style="font-size: 16px; -unity-font-style: bold;" />
+                <ui:Label text="준비: 상태 수신 대기" name="label_readiness" style="font-size: 15px; -unity-font-style: bold;" />
+            </ui:VisualElement>
+            <ui:VisualElement style="flex-grow: 0; flex-direction: row;">
+                <ui:VisualElement style="align-items: flex-end; padding-right: 8px; width: 55px;">
+                    <ui:Label text="점수" style="font-size: 15px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+                    <ui:Label text="진행" style="font-size: 15px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+                    <ui:Label text="시간" style="font-size: 15px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+                    <ui:Label text="수신" style="font-size: 15px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+                </ui:VisualElement>
+                <ui:VisualElement style="align-items: flex-end; width: 115px;">
+                    <ui:Label text="0" name="label_score" style="font-size: 15px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+                    <ui:Label text="0/0" name="label_count" style="font-size: 15px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+                    <ui:Label text="시간: 00:00" name="label_elapsed" style="font-size: 15px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+                    <ui:Label text="수신: 대기" name="label_last_seen" style="font-size: 15px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

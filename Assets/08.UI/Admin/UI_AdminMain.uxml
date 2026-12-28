@@ -1,0 +1,195 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="Widget_RoomInfo" src="project://database/Assets/08.UI/Admin/Widget_RoomInfo.uxml?fileID=9197481963319205126&amp;guid=ba41cf2741bf7be4c940cc9cf6c4675f&amp;type=3#Widget_RoomInfo" />
+    <ui:Style src="UI_AdminMain.uss" />
+    <ui:VisualElement name="admin_root" class="admin-root">
+        <ui:VisualElement class="top-bar">
+            <ui:VisualElement class="brand-block">
+                <ui:Label text="VRAIN 관리자" class="brand-title" />
+                <ui:VisualElement class="server-line">
+                    <ui:VisualElement class="server-online-dot" />
+                    <ui:Label text="서버 정상" class="server-state" />
+                    <ui:Label text="000.000.000.000" name="label_ip" class="server-ip" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="top-actions">
+                <ui:Button text="결과 이력" name="button_show_result_history" class="top-action" />
+                <ui:Button text="결과 내보내기" name="button_export_results" class="top-action" />
+                <ui:Button text="사용자 관리" name="button_manage_users" class="top-action" />
+                <ui:Button text="장치 상태" name="button_show_device_status" class="top-action" />
+                <ui:Button text="+ 훈련 생성" name="button_create" class="primary-action" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="summary-strip">
+            <ui:VisualElement class="summary-card">
+                <ui:Label text="접속 플레이어" class="summary-caption" />
+                <ui:Label text="0" name="label_connected_user_count" class="summary-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="summary-card">
+                <ui:Label text="대기 플레이어" class="summary-caption" />
+                <ui:Label text="0" name="label_lobby_user_num" class="summary-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="summary-card">
+                <ui:Label text="진행 중인 방" class="summary-caption" />
+                <ui:Label text="0" name="label_active_room_count" class="summary-value" />
+            </ui:VisualElement>
+            <ui:VisualElement name="device_alert_card" class="summary-card summary-card-alert summary-card-clickable">
+                <ui:Label text="장치 상태" class="summary-caption" />
+                <ui:Label text="장치 0 / 경고 0" name="label_device_status_summary" class="summary-value summary-value-small" />
+            </ui:VisualElement>
+            <ui:VisualElement class="summary-card summary-card-last">
+                <ui:Label text="훈련 결과" class="summary-caption" />
+                <ui:Label text="결과 0건" name="label_result_count" class="summary-value summary-value-small" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="workspace">
+            <ui:VisualElement class="workspace-column waiting-column">
+                <ui:VisualElement class="column-heading">
+                    <ui:VisualElement>
+                        <ui:Label text="대기 플레이어" class="column-title" />
+                        <ui:Label text="이름을 방 카드로 드래그하세요" class="column-subtitle" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:ScrollView name="user_list" mode="Vertical" horizontal-scroller-visibility="Hidden" class="player-pool" />
+            </ui:VisualElement>
+            <ui:VisualElement class="workspace-column rooms-column">
+                <ui:VisualElement class="column-heading">
+                    <ui:VisualElement>
+                        <ui:Label text="방 현황" class="column-title" />
+                        <ui:Label text="방을 선택해 참가자를 관리하세요" class="column-subtitle" />
+                    </ui:VisualElement>
+                    <ui:Button text="대기실로 이동" name="button_lobby" class="lobby-drop-button" />
+                </ui:VisualElement>
+                <ui:ScrollView name="room_list" horizontal-scroller-visibility="Hidden" class="room-board" />
+            </ui:VisualElement>
+            <ui:VisualElement class="workspace-column selected-column">
+                <ui:Label text="선택한 방" name="label_current_players" class="column-title" />
+                <ui:VisualElement name="selected_room_empty" class="selected-room-empty">
+                    <ui:Label text="방을 선택하세요" class="empty-title" />
+                    <ui:Label text="가운데 방 카드를 선택하면 참가자와 훈련 제어가 표시됩니다." class="empty-description" />
+                </ui:VisualElement>
+                <ui:VisualElement name="selected_room_section" class="selected-room-section">
+                    <ui:Instance template="Widget_RoomInfo" name="room_info" />
+                    <ui:VisualElement class="participant-section-heading">
+                        <ui:Label text="참가자" class="section-label" />
+                        <ui:Button text="전체화면" name="button_expand_participants" class="secondary-button participant-expand-button" />
+                    </ui:VisualElement>
+                    <ui:ScrollView name="selected_room_player_list" class="selected-player-list" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="activity-row">
+            <ui:Label text="플레이어를 방으로 드래그해 배정할 수 있습니다." name="label_assignment_status" class="activity-bar" />
+            <ui:Button text="배정 실행 취소" name="button_undo_assignment" class="secondary-button activity-button" />
+            <ui:Button text="배정 이력" name="button_show_assignment_history" class="secondary-button activity-button" />
+        </ui:VisualElement>
+        <ui:VisualElement name="device_status_panel" class="modal-panel modal-wide">
+            <ui:VisualElement class="modal-header">
+                <ui:VisualElement class="modal-title-block">
+                    <ui:Label text="장치 연결 상태" class="modal-title" />
+                    <ui:Label text="경고 장치를 선택하면 상세 상태를 확인할 수 있습니다." class="modal-subtitle" />
+                </ui:VisualElement>
+                <ui:Label text="정상 0 / 지연 0 / 무응답 0 / 종료 0" name="label_device_status_detail_summary" class="modal-count" />
+                <ui:Button text="닫기" name="button_close_device_status" class="close-button" />
+            </ui:VisualElement>
+            <ui:VisualElement class="modal-content split-content">
+                <ui:ScrollView name="device_status_list" class="modal-list device-list" />
+                <ui:VisualElement class="detail-card device-detail-card">
+                    <ui:VisualElement name="device_detail_empty" class="detail-empty">
+                        <ui:Label text="장치를 선택하세요" class="detail-empty-title" />
+                        <ui:Label text="왼쪽 목록에서 장치를 선택하면 연결 시간과 사용자 배정을 확인할 수 있습니다." class="detail-empty-text" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="device_detail_section" class="detail-section">
+                        <ui:Label text="장치 상세" class="detail-title" />
+                        <ui:Label text="-" name="label_device_detail_name" class="detail-name" />
+                        <ui:Label text="-" name="label_device_detail_health" class="status-pill" />
+                        <ui:Label text="-" name="label_device_detail_identity" class="detail-line" />
+                        <ui:Label text="-" name="label_device_detail_user" class="detail-line" />
+                        <ui:Label text="-" name="label_device_detail_timestamps" class="detail-line detail-line-wrap" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label text="정상 ≤ 3초 · 지연 > 3초 · 무응답 > 10초 · 연결 종료는 마지막 상태를 유지합니다." class="modal-footnote" />
+        </ui:VisualElement>
+        <ui:VisualElement name="managed_user_panel" class="modal-panel modal-medium">
+            <ui:VisualElement class="modal-header">
+                <ui:VisualElement class="modal-title-block">
+                    <ui:Label text="사용자 관리" class="modal-title" />
+                    <ui:Label text="Quest에서 선택할 사용자를 등록하고 이름을 관리합니다." class="modal-subtitle" />
+                </ui:VisualElement>
+                <ui:Label text="사용자 0명" name="label_managed_user_count" class="modal-count" />
+                <ui:Button text="닫기" name="button_close_managed_users" class="close-button" />
+            </ui:VisualElement>
+            <ui:VisualElement class="form-row">
+                <ui:VisualElement class="form-field-grow">
+                    <ui:Label text="새 사용자 이름" class="field-label" />
+                    <ui:TextField name="field_new_managed_user" class="text-input" />
+                </ui:VisualElement>
+                <ui:Button text="사용자 추가" name="button_add_managed_user" class="primary-button form-button" />
+            </ui:VisualElement>
+            <ui:ScrollView name="managed_user_list" class="modal-list" />
+            <ui:Label text="사용자를 삭제하면 현재 장치 배정만 해제되고 과거 결과는 유지됩니다." class="modal-footnote" />
+        </ui:VisualElement>
+        <ui:VisualElement name="result_history_panel" class="modal-panel modal-large">
+            <ui:VisualElement class="modal-header">
+                <ui:VisualElement class="modal-title-block">
+                    <ui:Label tabindex="-1" text="훈련 결과 이력" name="label_result_history_title" class="modal-title" />
+                    <ui:Label text="사용자·장치·훈련별 결과를 검색하고 내보냅니다." class="modal-subtitle" />
+                </ui:VisualElement>
+                <ui:Label tabindex="-1" text="표시 0건 / 전체 0건" name="label_filtered_result_count" class="modal-count" />
+                <ui:Button text="결과 전체 초기화" name="button_clear_results" class="danger-button header-button" />
+                <ui:Button text="닫기" name="button_close_result_history" class="close-button" />
+            </ui:VisualElement>
+            <ui:VisualElement class="filter-row">
+                <ui:VisualElement class="filter-field filter-date">
+                    <ui:Label tabindex="-1" text="날짜" class="field-label" />
+                    <ui:TextField name="field_result_date" tooltip="YYYY-MM-DD" class="text-input" />
+                </ui:VisualElement>
+                <ui:VisualElement class="filter-field filter-user">
+                    <ui:Label tabindex="-1" text="사용자/장치" class="field-label" />
+                    <ui:TextField name="field_result_user" class="text-input" />
+                </ui:VisualElement>
+                <ui:VisualElement class="filter-field filter-training">
+                    <ui:Label tabindex="-1" text="훈련" class="field-label" />
+                    <ui:DropdownField name="dropdown_result_training" class="text-input" />
+                </ui:VisualElement>
+                <ui:Button text="필터 초기화" name="button_reset_result_filters" class="secondary-button filter-button" />
+            </ui:VisualElement>
+            <ui:VisualElement class="modal-content split-content">
+                <ui:ScrollView name="result_history_list" class="modal-list result-list" />
+                <ui:VisualElement class="detail-card result-detail-card">
+                    <ui:Label tabindex="-1" text="상세 정보" class="detail-title" />
+                    <ui:Label tabindex="-1" text="선택된 결과가 없습니다." name="label_result_detail" class="detail-line detail-line-wrap detail-grow" />
+                    <ui:Button text="선택 결과 CSV" name="button_export_selected_result" class="secondary-button detail-button" />
+                    <ui:Button text="표시 결과 전체 CSV" name="button_export_filtered_results" class="primary-button detail-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="assignment_history_panel" class="modal-panel modal-small">
+            <ui:VisualElement class="modal-header">
+                <ui:VisualElement class="modal-title-block">
+                    <ui:Label text="플레이어 배정 이력" class="modal-title" />
+                    <ui:Label text="이번 서버 실행 중의 최근 배정 기록입니다." class="modal-subtitle" />
+                </ui:VisualElement>
+                <ui:Button text="닫기" name="button_close_assignment_history" class="close-button" />
+            </ui:VisualElement>
+            <ui:ScrollView name="assignment_history_list" class="modal-list" />
+        </ui:VisualElement>
+        <ui:VisualElement name="participants_overlay" class="participants-overlay" focusable="true">
+            <ui:VisualElement class="participants-overlay-header">
+                <ui:VisualElement class="participants-heading-text">
+                    <ui:Label name="label_participants_title" text="참가자" class="column-title" />
+                    <ui:Label name="label_participants_hint" text="참가자의 화면 또는 이름을 누르면 크게 볼 수 있습니다." class="column-subtitle" />
+                </ui:VisualElement>
+                <ui:Button name="button_participants_back" text="목록으로" class="secondary-button participant-back-button" />
+                <ui:Button name="button_collapse_participants" text="축소" class="primary-button participant-collapse-button" />
+            </ui:VisualElement>
+            <ui:VisualElement name="participants_grid_host" class="participants-grid-host">
+                <ui:Label name="label_participants_empty" text="이 방에 배정된 참가자가 없습니다." class="participants-empty" />
+            </ui:VisualElement>
+            <ui:VisualElement name="participant_focus_view" class="participant-focus-view">
+                <ui:Image name="participant_focus_image" class="participant-focus-image" picking-mode="Ignore" />
+                <ui:Label name="label_participant_video_waiting" text="영상 수신 대기" class="participant-video-waiting" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

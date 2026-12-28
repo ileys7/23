@@ -1,0 +1,4 @@
+#unity-text-input {
+    -unity-font-definition: url("project://database/Assets/07.OtherAssets/Font/NanumGothicBold%20SDF.asset?fileID=11400000&guid=834b0a2b8a83d1049afb585643270ae9&type=2#NanumGothicBold SDF");
+    color: rgb(0, 0, 0);
+}

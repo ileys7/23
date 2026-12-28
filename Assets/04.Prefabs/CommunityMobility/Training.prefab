@@ -1,0 +1,292 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3611382743768209587
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3611382743768209586}
+  m_Layer: 0
+  m_Name: BusEndPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3611382743768209586
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3611382743768209587}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 70}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3611382744244711513}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3611382743816983758
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3611382743816983757}
+  m_Layer: 0
+  m_Name: BusSpawnPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3611382743816983757
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3611382743816983758}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -69.8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3611382744244711513}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3611382744244711515
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3611382744244711513}
+  - component: {fileID: 3611382744244711514}
+  m_Layer: 0
+  m_Name: Training 1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3611382744244711513
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3611382744244711515}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 3611382743816983757}
+  - {fileID: 3611382744370347593}
+  - {fileID: 3611382743768209586}
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3611382744244711514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3611382744244711515}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2b76fffd334bb74a9468232405ec488, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _trainingName: "\uB300\uC911\uAD50\uD1B5 \uC774\uC6A9"
+  _trainingMessage: "\uC9C0\uC2DC\uD558\uB294 \uBAA9\uC801\uC9C0\uB85C \uC774\uB3D9\uD560
+    \uC218 \uC788\uB3C4\uB85D \uB178\uC120\uB3C4\uB97C \uBCF4\uACE0 \uC54C\uB9DE\uC740
+    \uBC84\uC2A4\uC5D0 \uD0C0\uACE0 \uB0B4\uB9AC\uC138\uC694."
+  _trainingCount: 1
+  _trainingVoice: {fileID: 8300000, guid: 3cb61b840435c2548b065e7c9bd77edc, type: 3}
+  _busInfoData:
+  - busNum: 156
+    stationInfoList:
+    - stationName: "\uB300\uAD6C\uC9C0\uBC29\uBC95\uC6D0"
+      infoVoice: {fileID: 8300000, guid: 8c1c667145d67554eaab221a40888f0c, type: 3}
+    - stationName: "\uBCF5\uD569\uD658\uC2B9\uC13C\uD130"
+      infoVoice: {fileID: 8300000, guid: 1f89856313b356041bb1b027afe4ccaf, type: 3}
+    - stationName: "\uB3D9\uB300\uAD6C\uC5ED"
+      infoVoice: {fileID: 8300000, guid: 63bfb36ba9831d74ba308e7a1b4eabd6, type: 3}
+    - stationName: "\uD3C9\uD654\uC2DC\uC7A5"
+      infoVoice: {fileID: 8300000, guid: 916701a64e281564db4ace04a127c665, type: 3}
+    - stationName: "\uB450\uB958\uC5ED"
+      infoVoice: {fileID: 8300000, guid: 770b5e4bfc5bdc34cbcdb3c223da1c4d, type: 3}
+    firstStationName: "\uB3D9\uCD0C\uC720\uC6D0\uC9C0"
+    lastStationName: "\uBCF8\uB9AC\uB124\uAC70\uB9AC"
+  - busNum: 234
+    stationInfoList:
+    - stationName: "\uAD6D\uB9BD\uB300\uAD6C\uBC15\uBB3C\uAD00"
+      infoVoice: {fileID: 8300000, guid: 22bc6208f1b12d64b8f55d8fa2d10bc3, type: 3}
+    - stationName: "\uC5B4\uB9B0\uC774\uD68C\uAD00"
+      infoVoice: {fileID: 8300000, guid: be88795c9dad884439f5adcf21b14b48, type: 3}
+    - stationName: "\uB300\uBC31\uD504\uB77C\uC790"
+      infoVoice: {fileID: 8300000, guid: 555610ffecad97a42a1b4d7001e400ab, type: 3}
+    - stationName: "\uBD81\uBD80\uC815\uB958\uC7A5"
+      infoVoice: {fileID: 8300000, guid: 532f3e20003a5d94eb3c4f211f6cf502, type: 3}
+    - stationName: "\uC6D0\uB300\uB124\uAC70\uB9AC"
+      infoVoice: {fileID: 8300000, guid: 5c28090a6fc693e4db74cb7817f3911d, type: 3}
+    firstStationName: "\uB450\uB9AC\uBD09\uD130\uB110"
+    lastStationName: "\uC704\uC0DD\uCC98\uB9AC\uC7A5"
+  - busNum: 300
+    stationInfoList:
+    - stationName: "\uB3D9\uC544\uBC31\uD654\uC810"
+      infoVoice: {fileID: 8300000, guid: c9f42469583b34541b26b438313dee46, type: 3}
+    - stationName: "\uC601\uB300\uBCD1\uC6D0"
+      infoVoice: {fileID: 8300000, guid: d89c349ee880f5946a98a82719c4b94b, type: 3}
+    - stationName: "\uB300\uAD6C\uAC00\uD1A8\uB9AD\uBCD1\uC6D0"
+      infoVoice: {fileID: 8300000, guid: c803a535d9388b24fa491f13f51ca0ed, type: 3}
+    - stationName: "\uC774\uC6D4\uB4DC"
+      infoVoice: {fileID: 8300000, guid: 8bc8fc7b51e630342b839338094268c4, type: 3}
+    - stationName: "\uBCF5\uD604\uC624\uAC70\uB9AC"
+      infoVoice: {fileID: 8300000, guid: 13d8edb4438374a4eaaefdde647109f3, type: 3}
+    firstStationName: "\uBC94\uBB3C\uB3D9"
+    lastStationName: "\uC2E0\uC554\uACF5\uC6D0"
+  - busNum: 724
+    stationInfoList:
+    - stationName: "\uB300\uAD6C\uBCF4\uAC74\uB300\uD559\uAD50"
+      infoVoice: {fileID: 8300000, guid: 0fba9d76bfe8f14499954ed6b29f6ec1, type: 3}
+    - stationName: "\uB18D\uC218\uC0B0\uB3C4\uB9E4\uC2DC\uC7A5"
+      infoVoice: {fileID: 8300000, guid: 7a3e1c5bf48a06b428ebb51e0e1840a9, type: 3}
+    - stationName: "\uB9CC\uD3C9\uC5ED"
+      infoVoice: {fileID: 8300000, guid: 10c3d3c96f3c73e4e847c9a371f50998, type: 3}
+    - stationName: "\uD314\uB2EC\uC2DC\uC7A5"
+      infoVoice: {fileID: 8300000, guid: a4d5c629d96be8442bc9d8a13ee732a6, type: 3}
+    - stationName: "\uB300\uAD6C\uBB38\uD654\uBC29\uC1A1"
+      infoVoice: {fileID: 8300000, guid: 5ca3165a2f2375d42ad03d52b8cf9cad, type: 3}
+    firstStationName: "\uC591\uC9C0\uB9C8\uC744"
+    lastStationName: "\uC2DC\uC9C0"
+  - busNum: 1014
+    stationInfoList:
+    - stationName: "\uBD81\uD55C\uC0B0\uBCF4\uAD6D\uBB38"
+      infoVoice: {fileID: 8300000, guid: eac9ddcb136b5394d9a4b53fe42eb1a2, type: 3}
+    - stationName: "\uC815\uB989\uC2DC\uC7A5"
+      infoVoice: {fileID: 8300000, guid: 149f893aca2cb85468f452382ac54c46, type: 3}
+    - stationName: "\uC544\uB9AC\uB791\uACE0\uAC1C"
+      infoVoice: {fileID: 8300000, guid: e81b398d5a93eca4889c3d18371bff96, type: 3}
+    - stationName: "\uC131\uBD81\uAD6C\uCCAD"
+      infoVoice: {fileID: 8300000, guid: dbbe7f4501780594e943feb8ea8c2568, type: 3}
+    - stationName: "\uB3D9\uBB18"
+      infoVoice: {fileID: 8300000, guid: 587d14e8fca90d54ba0e487a282f12e4, type: 3}
+    firstStationName: "\uC131\uBD81\uC0DD\uD0DC\uCCB4\uD5D8\uAD00"
+    lastStationName: "\uB3D9\uBB18\uC5ED"
+  - busNum: 2233
+    stationInfoList:
+    - stationName: "\uC0AC\uAC00\uC815"
+      infoVoice: {fileID: 8300000, guid: e288490817f4acf45999500c578894f5, type: 3}
+    - stationName: "\uB3D9\uBD80\uC544\uB3D9\uC0C1\uB2F4\uC18C"
+      infoVoice: {fileID: 8300000, guid: b57e37e8216685e4ca6f381b2c9f7090, type: 3}
+    - stationName: "\uC7A5\uD55C\uD3C9"
+      infoVoice: {fileID: 8300000, guid: d1124672629105e44b55639837da19dc, type: 3}
+    - stationName: "\uB3D9\uB300\uBB38"
+      infoVoice: {fileID: 8300000, guid: b7827262eedc7ab49af83f1286789184, type: 3}
+    - stationName: "\uCCAD\uB7C9\uB9AC"
+      infoVoice: {fileID: 8300000, guid: 7f4d307ba022b2f43bf2ad14b5f77d5e, type: 3}
+    firstStationName: "\uC911\uACE1\uCD08\uB4F1\uD559\uAD50"
+    lastStationName: "\uCDA9\uBB34\uC544\uD2B8\uC13C\uD130"
+  - busNum: 3212
+    stationInfoList:
+    - stationName: "\uAC15\uB3D9\uC131\uC2EC\uBCD1\uC6D0"
+      infoVoice: {fileID: 8300000, guid: dc98ac8d417718e44acd27a2977d6f6f, type: 3}
+    - stationName: "\uC131\uB0B4\uAD6C\uB9BD\uB3C4\uC11C\uAD00"
+      infoVoice: {fileID: 8300000, guid: 71aa54ca519d3b94fb647c2e92fc1d62, type: 3}
+    - stationName: "\uC131\uB0B4\uC8FC\uC720\uC18C"
+      infoVoice: {fileID: 8300000, guid: 5a74608f89182cc44a6a8ca055796de3, type: 3}
+    - stationName: "\uC62C\uB9BC\uD53D\uB300\uAD50"
+      infoVoice: {fileID: 8300000, guid: b6a10ce5855509a44997af9db7487afe, type: 3}
+    - stationName: "\uD14C\uD06C\uB178\uB9C8\uD2B8"
+      infoVoice: {fileID: 8300000, guid: 1a624dd35021e6a45ad160f45b68aecd, type: 3}
+    firstStationName: "\uAC15\uB3D9\uACF5\uC601\uCC28\uACE0\uC9C0"
+    lastStationName: "\uD604\uB300\uC544\uD30C\uD2B8"
+  - busNum: 1001
+    stationInfoList:
+    - stationName: "\uD574\uC6B4\uB300\uB3C4\uC2DC\uCCA0\uB3C4"
+      infoVoice: {fileID: 8300000, guid: a90b2b6ad33125e4dba0cc16e651eea5, type: 3}
+    - stationName: "\uBCA1\uC2A4\uCF54"
+      infoVoice: {fileID: 8300000, guid: 25cef64232c906340b9e25f3e148619e, type: 3}
+    - stationName: "\uC218\uC601\uAD50\uCC28\uB85C"
+      infoVoice: {fileID: 8300000, guid: 173339a9e3ded824cb7d254611b84ad3, type: 3}
+    - stationName: "\uAD11\uC548\uC5ED"
+      infoVoice: {fileID: 8300000, guid: 85e3ffb6fd4a68f4fa4322b74dfab478, type: 3}
+    - stationName: "\uBD80\uC0B0\uC5ED"
+      infoVoice: {fileID: 8300000, guid: 92163832170cbf24596776d070ce4114, type: 3}
+    firstStationName: "\uB3D9\uC554\uD6C4\uBB38"
+    lastStationName: "\uC601\uC8FC\uB3D9"
+  - busNum: 101
+    stationInfoList:
+    - stationName: "\uAD11\uC548\uB9AC\uD574\uC218\uC695\uC7A5"
+      infoVoice: {fileID: 8300000, guid: 6a96d4c8ef67cc049a554af6152b3c9d, type: 3}
+    - stationName: "\uBD80\uC0B0\uC9C0\uBC29\uBCD1\uBB34\uCCAD"
+      infoVoice: {fileID: 8300000, guid: aa68230553050d84597ec119fe7655a7, type: 3}
+    - stationName: "\uBD80\uC804\uC5ED"
+      infoVoice: {fileID: 8300000, guid: e160e9a3ac2d81a4d80a96fd50cedb94, type: 3}
+    - stationName: "\uBD80\uC804\uC2DC\uC7A5"
+      infoVoice: {fileID: 8300000, guid: ab2d6b1c62a51c046b88307290289e14, type: 3}
+    - stationName: "\uBD80\uC0B0\uC5ED"
+      infoVoice: {fileID: 8300000, guid: 4a62fe137f5c9704ab03b78fcca7d27a, type: 3}
+    firstStationName: "\uBBFC\uB77D\uB3D9\uACE8\uBAA9\uC2DC\uC7A5"
+    lastStationName: "\uBD80\uC554\uC5ED"
+  - busNum: 10
+    stationInfoList:
+    - stationName: "\uBD80\uC0B0\uC758\uB8CC\uC6D0"
+      infoVoice: {fileID: 8300000, guid: c069c3e2347fd2e4da7bad9b22f1b6d0, type: 3}
+    - stationName: "\uC0AC\uC9C1\uC57C\uAD6C\uC7A5"
+      infoVoice: {fileID: 8300000, guid: 11c1795a4d0243e4b81d46aa9def2009, type: 3}
+    - stationName: "\uC11C\uBA74\uC5ED"
+      infoVoice: {fileID: 8300000, guid: d02fceaad8e6e9843bd658f59a8ffa57, type: 3}
+    - stationName: "\uC911\uC559\uC2DC\uC7A5"
+      infoVoice: {fileID: 8300000, guid: d2f73886a8f44be4186d5d2705feb404, type: 3}
+    - stationName: "\uB3D9\uBA85\uB300\uD559\uAD50"
+      infoVoice: {fileID: 8300000, guid: 8885b2b675461064e96a3c85ae09e473, type: 3}
+    firstStationName: "\uCD08\uC74D\uACE0\uAC1C"
+    lastStationName: "\uB3C4\uB85C\uAD50\uD1B5\uACF5\uB2E8"
+  _startWaitDelay: 0
+  _busPrefab: {fileID: 3169821508671517605, guid: 7221941f014336441885f3bfdbb483eb, type: 3}
+  _busStation: {fileID: 0}
+  _uiTakeBus: {fileID: 0}
+  _busSpawnPos: {fileID: 3611382743816983757}
+  _busStopPos: {fileID: 3611382744370347593}
+  _busEndPos: {fileID: 3611382743768209586}
+--- !u!1 &3611382744370347594
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3611382744370347593}
+  m_Layer: 0
+  m_Name: BusStopPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3611382744370347593
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3611382744370347594}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -1.65}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3611382744244711513}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

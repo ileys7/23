@@ -1,0 +1,122 @@
+.room-detail-card {
+    padding: 16px;
+    background-color: rgb(248, 250, 252);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-top-color: rgb(226, 232, 240);
+    border-right-color: rgb(226, 232, 240);
+    border-bottom-color: rgb(226, 232, 240);
+    border-left-color: rgb(226, 232, 240);
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    -unity-font-definition: url("project://database/Assets/07.OtherAssets/Font/NanumGothicBold%20SDF.asset");
+}
+
+.room-detail-title-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.room-detail-name {
+    flex-grow: 1;
+    font-size: 28px;
+    color: rgb(17, 24, 39);
+}
+
+.room-detail-state {
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    background-color: rgb(219, 234, 254);
+    color: rgb(30, 64, 175);
+    font-size: 15px;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.room-detail-training {
+    margin-top: 7px;
+    margin-bottom: 15px;
+    font-size: 17px;
+    color: rgb(75, 85, 99);
+}
+
+.room-detail-metrics {
+    flex-direction: row;
+    margin-bottom: 14px;
+}
+
+.room-detail-metric {
+    flex-grow: 1;
+    padding: 10px;
+    margin-right: 8px;
+    background-color: rgb(255, 255, 255);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.metric-last {
+    margin-right: 0;
+}
+
+.metric-caption {
+    font-size: 13px;
+    color: rgb(107, 114, 128);
+}
+
+.metric-value {
+    margin-top: 3px;
+    font-size: 20px;
+    color: rgb(17, 24, 39);
+}
+
+.readiness-value {
+    color: rgb(185, 28, 28);
+}
+
+.readiness-value.ready {
+    color: rgb(21, 128, 61);
+}
+
+.room-detail-actions {
+    flex-direction: row;
+}
+
+.training-action,
+.danger-action {
+    flex-grow: 1;
+    height: 48px;
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    color: rgb(255, 255, 255);
+    font-size: 17px;
+}
+
+.training-action {
+    margin-right: 8px;
+    background-color: rgb(37, 99, 235);
+}
+
+.danger-action {
+    background-color: rgb(220, 38, 38);
+}
+
+.training-action:disabled,
+.danger-action:disabled {
+    background-color: rgb(156, 163, 175);
+}

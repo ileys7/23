@@ -7,11 +7,14 @@ using UnityEngine.UIElements;
 
 public class Widget_UserItem : UIWidgetBase
 {
-    private VisualElement _card;
     private VisualElement _screen;
     private VisualElement _details;
+    private Image _preview;
+    private Label _preview_status;
+    private Label _summary;
     private Label _label_compact_name;
     private Label _label_name;
+    private Button _button_lobby;
     private Label _label_age;
     private Label _label_gender;
     private Label _label_score;
@@ -39,11 +42,17 @@ public class Widget_UserItem : UIWidgetBase
         new List<RTCManagedUserEntry>();
     protected override void OnInitElements()
     {
-        _card = Root.Q<VisualElement>("card");
         _screen = Root.Q<VisualElement>("screen");
         _details = Root.Q<VisualElement>("details");
+        _preview = Root.Q<Image>("preview");
+        _preview.scaleMode = ScaleMode.ScaleToFit;
+        _preview_status = Root.Q<Label>("preview_status");
+        _summary = Root.Q<Label>("participant_summary");
         _label_compact_name = Root.Q<Label>("label_compact_name");
         _label_name = Root.Q<Label>("label_name");
+        _button_lobby = Root.Q<Button>("button_return_lobby");
+        _button_lobby.clicked += () =>
+            UIManager.Instance.GetUI<UI_AdminMain>()?.MovePlayerToLobby(_user);
         _label_age = Root.Q<Label>("label_age");
         _label_gender = Root.Q<Label>("label_gender");
         _label_score = Root.Q<Label>("label_score");
@@ -77,8 +86,6 @@ public class Widget_UserItem : UIWidgetBase
     {
         _user = user;
 
-        //SetVideoTexture(user.VideoTexture);
-        
         _label_name.text = user.UserName;
         _label_age.text = user.UserAge.ToString();
         _label_gender.text = Define.GetGenderText(user.UserGender);
@@ -90,19 +97,14 @@ public class Widget_UserItem : UIWidgetBase
     {
         _lobbyCompact = compact;
         _label_compact_name.text = _user?.UserName ?? string.Empty;
+        _label_compact_name.tooltip = _label_compact_name.text;
         _label_compact_name.style.display = compact
             ? DisplayStyle.Flex
             : DisplayStyle.None;
         _details.style.display = compact
             ? DisplayStyle.None
             : DisplayStyle.Flex;
-        _card.style.width = compact ? 240f : 400f;
-        _card.style.height = compact ? 56f : 445f;
-        if (compact || _user?.VideoTexture == null)
-            _screen.style.backgroundImage = StyleKeyword.None;
-        else
-            _screen.style.backgroundImage = new StyleBackground(
-                _user.VideoTexture as Texture2D);
+        SetVideoTexture(_user?.VideoTexture);
     }
 
     public bool IsLobbyCompact => _lobbyCompact;
@@ -117,16 +119,9 @@ public class Widget_UserItem : UIWidgetBase
 
     public void SetVideoTexture(Texture tex)
     {
-        var texture = tex as Texture2D;
-        if (texture == null)
-            return;
-
-        if (!_lobbyCompact)
-            _screen.style.backgroundImage = new StyleBackground(texture);
-
-        Debug.Log(
-            $"Player video texture {texture.name} " +
-            $"{texture.texelSize} {texture.format}");
+        _preview.image = _lobbyCompact ? null : tex;
+        DisplayVisualElement(_preview, _preview.image != null);
+        DisplayVisualElement(_preview_status, !_lobbyCompact && _preview.image == null);
     }
 
     public void UpdateInfo()
@@ -135,7 +130,12 @@ public class Widget_UserItem : UIWidgetBase
             return;
 
         _label_score.text = _user.Score.ToString();
+        _button_lobby.SetEnabled(_user.Room?.State == ETrainingState.Wait);
         _label_count.text = $"{_user.CurTrainingCount}/{_user.TotalTrainingCount}";
+        _summary.text = $"{Define.GetTrainingStateText(_user.TrainingState)}    {_user.Score}점    {_label_count.text}";
+        _preview_status.text = _user.TrainingState == ETrainingState.Wait
+            ? _user.TrainingReadinessText
+            : "영상 수신 대기";
         _label_device.text = string.IsNullOrEmpty(_user.DeviceAlias)
             ? "장치: 확인 중"
             : $"장치: {_user.DeviceAlias}";
@@ -156,12 +156,12 @@ public class Widget_UserItem : UIWidgetBase
             !string.IsNullOrWhiteSpace(_user.FixedDeviceId));
         _label_state.text = $"상태: {Define.GetTrainingStateText(_user.TrainingState)}";
         _label_elapsed.text =
-            $"시간: {System.TimeSpan.FromSeconds(_user.TrainingElapsedSeconds):mm\\:ss}";
+            $"{System.TimeSpan.FromSeconds(_user.TrainingElapsedSeconds):mm\\:ss}";
 
         var reportAge = _user.SecondsSinceLastStatusReport;
         _label_last_seen.text = float.IsPositiveInfinity(reportAge)
-            ? "수신: 대기"
-            : $"수신: {reportAge:0.0}초 전";
+            ? "대기"
+            : $"{reportAge:0.0}초 전";
 
         var entry = RTCServer.Instance.DeviceRegistry.Get(
             _user.FixedDeviceId);
@@ -265,9 +265,9 @@ public class Widget_UserItem : UIWidgetBase
             Vector2.Distance(_dragStartPosition, evt.position) >= 8f)
         {
             _dragging = true;
-            Root.style.opacity = 0.6f;
+            Root.EnableInClassList("is-dragging", true);
             UIManager.Instance.GetUI<UI_AdminMain>()?
-                .BeginPlayerDrag(_user);
+                .BeginPlayerDrag(_user, _dragStartPosition);
         }
 
         if (_dragging)
@@ -320,7 +320,7 @@ public class Widget_UserItem : UIWidgetBase
         _dragging = false;
         _dragPointerId = -1;
         _pointerMoved = false;
-        Root.style.opacity = 1f;
+        Root.EnableInClassList("is-dragging", false);
     }
 
     private void SelectAssignedUserChoice(string assignedUserId)

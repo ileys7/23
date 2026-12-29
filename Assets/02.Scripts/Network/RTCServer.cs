@@ -34,8 +34,8 @@ public class RTCServer : RTCAdmin<RTCUserPeer>
     private readonly RTCDeviceRegistry _deviceRegistry = new RTCDeviceRegistry();
     private readonly RTCManagedUserRegistry _managedUsers =
         new RTCManagedUserRegistry();
-    private readonly Dictionary<string, RTCReconnectState> _reconnectStates =
-        new Dictionary<string, RTCReconnectState>();
+    private readonly Dictionary<(string deviceId, string userId), RTCReconnectState> _reconnectStates =
+        new Dictionary<(string deviceId, string userId), RTCReconnectState>();
 
     public string IP => _ip;
     public IReadOnlyList<TrainingRoom> RoomList => _roomList;
@@ -125,7 +125,8 @@ public class RTCServer : RTCAdmin<RTCUserPeer>
         if (!string.IsNullOrWhiteSpace(peer.FixedDeviceId))
         {
             CaptureReconnectState(peer);
-            _deviceRegistry.MarkDisconnected(peer.FixedDeviceId);
+            if (!UserList.Any(user => user.FixedDeviceId == peer.FixedDeviceId))
+                _deviceRegistry.MarkDisconnected(peer.FixedDeviceId);
         }
         UIManager.Instance.GetUI<UI_AdminMain>().UpdateUserList();
     }
@@ -136,7 +137,7 @@ public class RTCServer : RTCAdmin<RTCUserPeer>
         if (state == null)
             return false;
 
-        _reconnectStates[state.fixedDeviceId] = state;
+        _reconnectStates[(state.fixedDeviceId, state.selectedUserId)] = state;
         Debug.Log(
             $"[RTC-RECONNECT] captured device={state.fixedDeviceId} " +
             $"room={state.room.RoomID} state={state.trainingState} " +
@@ -146,11 +147,12 @@ public class RTCServer : RTCAdmin<RTCUserPeer>
 
     public bool TryRestoreReconnect(RTCUserPeer peer)
     {
-        if (peer == null ||
-            string.IsNullOrWhiteSpace(peer.FixedDeviceId) ||
-            !_reconnectStates.TryGetValue(
-                peer.FixedDeviceId,
-                out var state))
+        if (peer == null || !peer.HasSelectedManagedUser ||
+            string.IsNullOrWhiteSpace(peer.FixedDeviceId))
+            return false;
+
+        var key = (peer.FixedDeviceId, peer.SelectedUserId);
+        if (!_reconnectStates.TryGetValue(key, out var state))
         {
             return false;
         }
@@ -163,13 +165,9 @@ public class RTCServer : RTCAdmin<RTCUserPeer>
             _roomList.Contains(state.room) &&
             (state.room.State == ETrainingState.Progress ||
              state.room.State == ETrainingState.Paused);
-        var sameUser =
-            !string.IsNullOrWhiteSpace(peer.SelectedUserId) &&
-            peer.SelectedUserId == state.selectedUserId;
-        if (expired || !validRoom || !sameUser)
+        if (expired || !validRoom)
         {
-            if (expired || !validRoom)
-                _reconnectStates.Remove(peer.FixedDeviceId);
+            _reconnectStates.Remove(key);
             return false;
         }
 
@@ -178,7 +176,7 @@ public class RTCServer : RTCAdmin<RTCUserPeer>
 
         peer.RestoreReconnectState(state);
         state.room.SendReconnectRecovery(peer, state);
-        _reconnectStates.Remove(peer.FixedDeviceId);
+        _reconnectStates.Remove(key);
         Debug.Log(
             $"[RTC-RECONNECT] restored device={peer.FixedDeviceId} " +
             $"room={state.room.RoomID} state={state.trainingState} " +
@@ -205,10 +203,15 @@ public class RTCServer : RTCAdmin<RTCUserPeer>
         _roomList.Remove(_room);
 
         if (_selectedRoom == _room)
-            _selectedRoom = null;
-
-        // UI
-        UIManager.Instance.GetUI<UI_AdminMain>().UpdateRoomList();
+        {
+            SelectRoom(null);
+        }
+        else
+        {
+            var admin = UIManager.Instance.GetUI<UI_AdminMain>();
+            admin.UpdateRoomList();
+            admin.UpdateUserList();
+        }
         SendRoomInfo();
     }
 
@@ -236,7 +239,7 @@ public class RTCServer : RTCAdmin<RTCUserPeer>
         List<RTCUserPeer> lobbyUsers = new List<RTCUserPeer>();
         foreach (var user in UserList)
         {
-            if (user.Room == null)
+            if (user.Room == null && user.HasSelectedManagedUser)
             {
                 lobbyUsers.Add(user);
             }

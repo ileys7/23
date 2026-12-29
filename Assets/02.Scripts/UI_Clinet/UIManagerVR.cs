@@ -22,6 +22,10 @@ public class UIManagerVR : ObjectSingleton<UIManagerVR>
             ui.Value.Init();
             ui.Value.gameObject.SetActive(false);
         }
+
+        // Open the client screen after initialization, before the first frame is drawn.
+        if (GetUI<UI_ClientUserInfo>() != null)
+            RTCClient.Instance?.StartLobby();
     }
 
     public T GetUI<T>() where T : UIBase

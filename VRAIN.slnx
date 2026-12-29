@@ -1,0 +1,13 @@
+﻿<Solution>
+  <Project Path="UniRx.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="UniRx.Examples.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="Assembly-CSharp-firstpass.csproj" />
+  <Project Path="MetaXrSimulator.Editor.csproj" />
+  <Project Path="Unity.WebRTC.Samples.csproj" />
+  <Project Path="Eflatun.SceneReference.Editor.csproj" />
+  <Project Path="Assembly-CSharp-Editor-firstpass.csproj" />
+  <Project Path="Eflatun.SceneReference.csproj" />
+  <Project Path="Unity.WebRTC.Samples.Editror.csproj" />
+</Solution>

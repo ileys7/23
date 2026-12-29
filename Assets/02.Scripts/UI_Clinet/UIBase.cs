@@ -6,7 +6,7 @@ using UnityEngine;
 public abstract class UIBase : MonoBehaviour
 {
     private CanvasGroup _canvasGroup;
-    private SerialDisposable _openDisposable = new SerialDisposable();
+    private readonly SerialDisposable _openDisposable = new SerialDisposable();
 
     public virtual bool UseFade => false;
 
@@ -24,11 +24,23 @@ public abstract class UIBase : MonoBehaviour
         OnInit();
     }
 
-    public void Open()
+    private void OnDestroy()
+    {
+        _openDisposable.Dispose();
+    }
+
+    public void Open(bool immediately = false)
     {
         OnOpen();
 
-        if (UseFade)
+        if (UseFade && immediately)
+        {
+            _openDisposable.Disposable = null;
+            _canvasGroup.alpha = 1f;
+            _canvasGroup.interactable = true;
+            gameObject.SetActive(true);
+        }
+        else if (UseFade)
         {
             gameObject.SetActive(true);
             FadeIn(1f);
@@ -43,7 +55,7 @@ public abstract class UIBase : MonoBehaviour
     {
         OnClose();
 
-        if (UseFade)
+        if (UseFade && gameObject.activeSelf)
         {
             FadeOut(1f);
         }
@@ -69,8 +81,7 @@ public abstract class UIBase : MonoBehaviour
                     _openDisposable.Disposable = null;
                     _canvasGroup.interactable = true;
                 }
-            })
-            .AddTo(this);
+            });
     }
 
     private void FadeOut(float time)
@@ -90,7 +101,6 @@ public abstract class UIBase : MonoBehaviour
                     _openDisposable.Disposable = null;
                     gameObject.SetActive(false);
                 }
-            })
-            .AddTo(this);
+            });
     }
 }

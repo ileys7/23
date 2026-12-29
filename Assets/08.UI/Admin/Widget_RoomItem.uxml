@@ -6,7 +6,7 @@
                 <ui:Label text="방 이름" name="label_name" class="room-name" />
                 <ui:Label text="대기" name="label_state" class="room-state" />
             </ui:VisualElement>
-            <ui:Label text="훈련 · 난이도" name="label_training" class="room-training" />
+            <ui:Label text="훈련 및 난이도" name="label_training" class="room-training" />
             <ui:VisualElement class="room-card-bottom">
                 <ui:Label text="준비 0/0" name="label_readiness" class="room-readiness" />
                 <ui:VisualElement class="room-people-badge">

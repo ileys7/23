@@ -91,21 +91,6 @@ public abstract class TrainingSceneBase : MonoBehaviour
         var rtcClient = RTCClient.Instance;
         if (rtcClient != null && rtcClient.IsWaitingForAdministratorStart)
         {
-            Observable.Timer(System.TimeSpan.FromSeconds(0.5f))
-                .Subscribe(_ =>
-                {
-                    if (rtcClient != null &&
-                        rtcClient.IsWaitingForAdministratorStart)
-                    {
-                        UIManagerVR.Instance.GetUI<UI_TrainingGuide>()
-                            .OpenWaitingForAdministrator(
-                                _curTrainingData,
-                                rtcClient.AssignedRoomName);
-                        Debug.Log(
-                            $"[RTC-CONTROL] WAITING UI scene={TrainingType}");
-                    }
-                })
-                .AddTo(gameObject);
             Debug.Log(
                 $"[RTC-CONTROL] READY scene={TrainingType} " +
                 $"room={rtcClient.AssignedRoomName}");
@@ -138,6 +123,7 @@ public abstract class TrainingSceneBase : MonoBehaviour
                 waitingGuide.OpenWaitingForAdministrator(
                     _curTrainingData,
                     rtcClient.AssignedRoomName);
+                Debug.Log($"[RTC-CONTROL] WAITING UI scene={TrainingType}");
             }
             return;
         }
@@ -236,6 +222,7 @@ public abstract class TrainingSceneBase : MonoBehaviour
 
         SetPaused(false);
         _isEnding = true;
+        _progressQuestion = false;
 
         PlaySound(GlobalSetting.Data.EndAudio);
         OnEndTraining();

@@ -6,7 +6,7 @@ public class UI_RoomCreate : UIScreenBase
     #region Editor
     public Color selectColor;
     #endregion
-    private Button[] _buttons_training = new Button[3];
+    private Button[] _buttons_training;
     private Button[] _buttons_difficulty = new Button[3];
     private TextField _textfield_name;
     private Button _button_cancel;
@@ -19,17 +19,27 @@ public class UI_RoomCreate : UIScreenBase
 
     protected override void OnInitElements()
     {
-        for (int i = 0; i < 3; i++)
+        var trainings = TrainingSetting.Data.TrainingDataList;
+        _buttons_training = new Button[trainings.Count];
+        var row = Root.Q<VisualElement>("training_choices");
+        for (int i = 0; i < trainings.Count; i++)
         {
-            _buttons_training[i] = Root.Q<Button>($"buttons_training_{i}");
-            _buttons_difficulty[i] = Root.Q<Button>($"buttons_difficulty_{i}");
-
             int index = i;
-            _buttons_training[i].clicked += () =>
+            var button = new Button(() => SetTrainingSelect(index))
             {
-                SetTrainingSelect(index);
+                name = $"buttons_training_{i}",
+                text = Define.GetTrainingNameText(trainings[i].TrainingType)
             };
+            button.AddToClassList("training-choice");
+            button.style.backgroundImage = new StyleBackground(trainings[i].TrainingImage);
+            row.Add(button);
+            _buttons_training[i] = button;
+        }
 
+        for (int i = 0; i < _buttons_difficulty.Length; i++)
+        {
+            _buttons_difficulty[i] = Root.Q<Button>($"buttons_difficulty_{i}");
+            int index = i;
             _buttons_difficulty[i].clicked += () =>
             {
                 SetDifficultySelect(index);
@@ -59,7 +69,7 @@ public class UI_RoomCreate : UIScreenBase
 
     private void SetTrainingSelect(int index)
     {
-        _trainingType = (ETrainingType)(index + 1);
+        _trainingType = TrainingSetting.Data.TrainingDataList[index].TrainingType;
 
         for (int i = 0; i < _buttons_training.Length; i++)
         {

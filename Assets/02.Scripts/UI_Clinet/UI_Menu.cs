@@ -35,8 +35,13 @@ public class UI_Menu : UIBase
 
     private void Update()
     {
+        int maxScore = _scene.TrainingType == ETrainingType.PoppingBalloon
+            ? 100
+            : _scene.CurTrainingData.TrainingCount * _scene.CurTrainingData.QuestionPerScore;
+        if (maxScore == 0)
+            maxScore = Define.TOTAL_SCORE;
         textTraining.text = $"진행 {_scene.CurQuestionCount.Value} / {_scene.CurTrainingData.TrainingCount}\n" +
-                            $"점수 {_scene.Score.Value} / {Define.TOTAL_SCORE}\n";
+                            $"점수 {_scene.Score.Value} / {maxScore}\n";
                             //+ $"FPS {(int)fpsCounter.FPS}";
     }
 

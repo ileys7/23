@@ -26,6 +26,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/01.Scenes/Production/10.CleanWindow.unity
     guid: e7d123097fe2fcb4dbdfd512f73830cc
+  - enabled: 1
+    path: Assets/01.Scenes/Production/11.HwatuMemorize.unity
+    guid: db3a6543634417346b5af2e1509e5d41
+  - enabled: 1
+    path: Assets/01.Scenes/Production/12.PoppingBalloon.unity
+    guid: 348d21baf6c0ebe48900619b0c91b34f
   - enabled: 0
     path: Assets/RemoteLectureSystem/Example/Scenes/ServerTest.unity
     guid: b0986a3522df42c4eba02bd7e409dda3

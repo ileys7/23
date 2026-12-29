@@ -54,6 +54,12 @@ public class UI_ClientUserInfo : UIBase
         if (_client != null && !_client.IsConnected && !string.IsNullOrWhiteSpace(_client.GetServerIP()))
             _client.StartClient();
     }
+
+    public void ShowConnecting()
+    {
+        _status.text = "서버에 연결하고 있습니다.";
+    }
+
     private void OnDisable()
     {
         if (_lockedUserRedirect != null)
@@ -170,7 +176,7 @@ public class UI_ClientUserInfo : UIBase
             {
                 var entry = user;
                 bool duplicate = users.Count(other => other.displayName == entry.displayName) > 1;
-                string suffix = duplicate ? $"  ·  {ShortId(entry.userId)}" : string.Empty;
+                string suffix = duplicate ? $" ({ShortId(entry.userId)})" : string.Empty;
                 var button = ClientUIStyle.Button(_userContent, _selectedLabel.font, $"User_{entry.userId}", entry.displayName + suffix, 0, 0, 500, 70);
                 button.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().preferredHeight = 70;
                 button.onClick.AddListener(() =>

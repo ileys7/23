@@ -93,7 +93,7 @@ public sealed class TrainingResultStore
 
         if (_records.Any(item =>
                 item.sessionId == record.sessionId &&
-                item.participantId == record.participantId))
+                SameParticipant(item, record)))
         {
             return false;
         }
@@ -105,6 +105,16 @@ public sealed class TrainingResultStore
         SaveLatestJson();
         onChanged?.Invoke();
         return true;
+    }
+
+    private static bool SameParticipant(TrainingResultRecord first, TrainingResultRecord second)
+    {
+        // Multiple desktop clients can share the same persistent device ID.
+        if (!string.IsNullOrWhiteSpace(first.managedUserId) &&
+            !string.IsNullOrWhiteSpace(second.managedUserId))
+            return first.managedUserId == second.managedUserId;
+
+        return first.participantId == second.participantId;
     }
 
     public int LoadLatest()

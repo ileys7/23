@@ -14,7 +14,7 @@ public sealed class DesktopTrainingTestController : MonoBehaviour
     private const float LookSpeed = 2f;
     private const float RayDistance = 100f;
 
-    private static Rect PanelRect => new Rect(Mathf.Max(12f, Screen.width - 342f), 12f, 330f, 205f);
+    private static Rect PanelRect => new Rect(Mathf.Max(12f, Screen.width - 342f), 12f, 330f, 260f);
 
     private TrainingSceneBase _training;
     private GrabObjectBase _grabbed;
@@ -65,6 +65,8 @@ public sealed class DesktopTrainingTestController : MonoBehaviour
                 if (Input.GetKeyDown(KeyCode.F5)) LoadTraining("09.PicturePuzzle");
                 if (Input.GetKeyDown(KeyCode.F6)) LoadTraining("08.CupsAndBalls");
                 if (Input.GetKeyDown(KeyCode.F7)) LoadTraining("10.CleanWindow");
+                if (Input.GetKeyDown(KeyCode.F8)) LoadTraining("11.HwatuMemorize");
+                if (Input.GetKeyDown(KeyCode.F9)) LoadTraining("12.PoppingBalloon");
             }
             return;
         }
@@ -148,6 +150,16 @@ public sealed class DesktopTrainingTestController : MonoBehaviour
         if (_framedTraining == _training)
             return;
 
+        if (_training is TrainingReachScene)
+        {
+            Transform origin = _training.GetPlayerTransform();
+            float distance = _training is TrainingHwatuMemorize ? 0.08f : 0.85f;
+            camera.transform.SetPositionAndRotation(
+                origin.TransformPoint(new Vector3(0f, 1.2f, -distance)), origin.rotation);
+            _framedTraining = _training;
+            return;
+        }
+
         GrabObjectBase[] interactables = FindObjectsByType<GrabObjectBase>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         Vector3 focus = _training.GetPlayerTransform().position + _training.GetPlayerTransform().forward;
         int count = 0;
@@ -198,7 +210,12 @@ public sealed class DesktopTrainingTestController : MonoBehaviour
     private void UpdateInteraction(Camera camera)
     {
         if (Input.GetMouseButtonDown(0) && !IsMouseOverPanel())
-            BeginGrab(camera);
+        {
+            if (_training is TrainingReachScene reach)
+                reach.SelectWithMouse(camera.ScreenPointToRay(Input.mousePosition));
+            else
+                BeginGrab(camera);
+        }
 
         if (_grabbed != null && Input.GetMouseButton(0))
             Drag(camera);
@@ -289,7 +306,7 @@ public sealed class DesktopTrainingTestController : MonoBehaviour
                     ? $"Assigned room: {client.AssignedRoomName}"
                     : "Waiting for room assignment");
                 GUILayout.Label("Training starts for every assigned player when the administrator presses Start.");
-                GUILayout.Label("Local F5-F7 shortcuts are locked while connected.");
+                GUILayout.Label("Local F5-F9 shortcuts are locked while connected.");
                 GUILayout.EndArea();
                 return;
             }
@@ -300,6 +317,8 @@ public sealed class DesktopTrainingTestController : MonoBehaviour
             if (GUILayout.Button("Picture Puzzle (F5)")) LoadTraining("09.PicturePuzzle");
             if (GUILayout.Button("Cups and Balls (F6)")) LoadTraining("08.CupsAndBalls");
             if (GUILayout.Button("Clean Window (F7)")) LoadTraining("10.CleanWindow");
+            if (GUILayout.Button("Hwatu Memory (F8)")) LoadTraining("11.HwatuMemorize");
+            if (GUILayout.Button("Popping Balloon (F9)")) LoadTraining("12.PoppingBalloon");
             GUILayout.Label("F1 hides this launcher");
             GUILayout.EndArea();
             return;

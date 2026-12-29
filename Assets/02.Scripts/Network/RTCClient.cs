@@ -93,12 +93,7 @@ public class RTCClient : RTCClient<RTCRemotePeer>
     {
         if (_instance != null && _instance != this)
         {
-            bool loadedStartScene =
-                gameObject.scene.name == GlobalSetting.Data.StartScene.Name;
             Destroy(gameObject);
-
-            if (loadedStartScene)
-                _instance.StartLobby();
         }
         else
         {
@@ -122,12 +117,6 @@ public class RTCClient : RTCClient<RTCRemotePeer>
         obj.transform.localPosition = Vector3.zero;
         obj.transform.localEulerAngles = Vector3.zero;
         _camera = obj.AddComponent<Camera>();
-
-        Observable.Timer(System.TimeSpan.FromSeconds(1f))
-            .Subscribe(_ =>
-            {
-                UIManagerVR.Instance.OpenOneUI<UI_ClientUserInfo>();
-            });
     }
 
     private void Update()
@@ -184,9 +173,12 @@ public class RTCClient : RTCClient<RTCRemotePeer>
         }
 
         StartClient(_camera, 0, serverIP);
-        UIManagerVR.Instance.GetUI<UI_ClientPopupMessage>().OpenPopup("접속중 입니다...");
-
         _connecting = true;
+        var selection = UIManagerVR.Instance.GetUI<UI_ClientUserInfo>();
+        if (selection != null && selection.isActiveAndEnabled)
+            selection.ShowConnecting();
+        else
+            UIManagerVR.Instance.GetUI<UI_ClientPopupMessage>().OpenPopup("접속중 입니다...");
     }
 
     private void OnConnected(bool connected, RTCRemotePeer peer)
@@ -369,13 +361,17 @@ public class RTCClient : RTCClient<RTCRemotePeer>
 
     public void StartLobby()
     {
-        // 로비로 바로 진행
-        Observable.Timer(System.TimeSpan.FromSeconds(1f))
-            .Subscribe(_ =>
-            {
-                SetCaptureCamera(FindObjectOfType<VRPlayer>());
-                UIManagerVR.Instance.OpenOneUI<UI_ClientLobby>();
-            });
+        if (SceneManager.GetActiveScene().name != GlobalSetting.Data.StartScene.Name)
+            return;
+
+        if (!_userSelectionLocked)
+        {
+            UIManagerVR.Instance.OpenOneUI<UI_ClientUserInfo>();
+            return;
+        }
+
+        SetCaptureCamera(FindObjectOfType<VRPlayer>());
+        UIManagerVR.Instance.OpenOneUI<UI_ClientLobby>();
     }
 
     private void SetCaptureCamera(VRPlayer player)
@@ -491,23 +487,20 @@ public class RTCClient : RTCClient<RTCRemotePeer>
 
     public void RoomRemoved()
     {
+        var wasAssigned = _hasAdminRoomAssignment;
         ClearAdminRoomAssignment();
+        _activeTraining = null;
+        _hasPendingRecoverySnapshot = false;
         SetReportedTrainingState(ETrainingState.Wait, true);
 
-        if (GlobalSetting.Data.StartScene.Name == SceneManager.GetActiveScene().name)
+        var lobbyScene = GlobalSetting.Data.StartScene.Name;
+        if (!wasAssigned && lobbyScene == SceneManager.GetActiveScene().name)
         {
             UIManagerVR.Instance.OpenOneUI<UI_ClientLobby>();
             return;
         }
 
-        Debug.Log("RoomRemoved");
-        //_instance.EndClient();
-        Observable.Timer(System.TimeSpan.FromSeconds(1f))
-            .Subscribe(_ =>
-            {
-                SceneManager.LoadScene(GlobalSetting.Data.StartScene.Name);
-            })
-            .AddTo(this);
+        SceneManager.LoadScene(lobbyScene);
     }
 
     public void ApplyAdminRoomAssignment(

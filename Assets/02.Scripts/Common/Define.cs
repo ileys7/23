@@ -4,7 +4,8 @@
     CupsAndBalls,
     PicturePuzzle,
     CleanWindow,
-
+    HwatuMemorize,
+    PoppingBalloon,
 }
 
 public enum EDifficulty
@@ -51,6 +52,10 @@ public static class Define
                 return "그림퍼즐";
             case ETrainingType.CleanWindow:
                 return "창문닦기";
+            case ETrainingType.HwatuMemorize:
+                return "화투 기억하기";
+            case ETrainingType.PoppingBalloon:
+                return "풍선 터뜨리기";
         }
 
         return string.Empty;

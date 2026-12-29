@@ -5,7 +5,7 @@
             <ui:Label text="방 이름" name="label_name" class="room-detail-name" />
             <ui:Label text="대기" name="label_state" class="room-detail-state" />
         </ui:VisualElement>
-        <ui:Label text="훈련 · 난이도" name="label_training" class="room-detail-training" />
+        <ui:Label text="훈련 및 난이도" name="label_training" class="room-detail-training" />
         <ui:VisualElement class="room-detail-metrics">
             <ui:VisualElement class="room-detail-metric">
                 <ui:Label text="참가자" class="metric-caption" />

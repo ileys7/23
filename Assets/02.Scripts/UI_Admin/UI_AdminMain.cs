@@ -54,8 +54,6 @@ public class UI_AdminMain : UIScreenBase
     private VisualElement _participantFocusView;
     private VisualElement _participantListParent;
     private int _participantListIndex;
-    private ScrollViewMode _participantListMode;
-    private ScrollerVisibility _participantListHorizontalVisibility;
     private Label _participantsTitle;
     private Label _participantsHint;
     private Label _participantsEmpty;
@@ -79,6 +77,8 @@ public class UI_AdminMain : UIScreenBase
         new List<Widget_RoomItem>();
     private Widget_RoomItem _highlightedDropRoom;
     private RTCUserPeer _draggedPlayer;
+    private VisualElement _dragCard;
+    private Vector2 _dragOffset;
 
     private VisualElement _result_history_panel;
     private Button _button_close_result_history;
@@ -168,8 +168,8 @@ public class UI_AdminMain : UIScreenBase
             Root.Q<ScrollView>("selected_room_player_list");
         _participantListParent = _selected_room_player_list.parent;
         _participantListIndex = _participantListParent.IndexOf(_selected_room_player_list);
-        _participantListMode = _selected_room_player_list.mode;
-        _participantListHorizontalVisibility = _selected_room_player_list.horizontalScrollerVisibility;
+        _selected_room_player_list.mode = ScrollViewMode.Vertical;
+        _selected_room_player_list.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
         _participantsOverlay = Root.Q("participants_overlay");
         _participantsGridHost = Root.Q("participants_grid_host");
         _participantFocusView = Root.Q("participant_focus_view");
@@ -268,13 +268,9 @@ public class UI_AdminMain : UIScreenBase
             _ => RefreshTrainingResultHistory());
         _field_result_user.RegisterValueChangedCallback(
             _ => RefreshTrainingResultHistory());
-        _dropdown_result_training.choices = new List<string>
-        {
-            "전체",
-            ETrainingType.CupsAndBalls.ToString(),
-            ETrainingType.PicturePuzzle.ToString(),
-            ETrainingType.CleanWindow.ToString()
-        };
+        _dropdown_result_training.choices = new List<string> { "전체" };
+        _dropdown_result_training.choices.AddRange(TrainingSetting.Data.TrainingDataList
+            .Select(data => data.TrainingType.ToString()));
         _dropdown_result_training.value = "전체";
         _dropdown_result_training.RegisterValueChangedCallback(
             _ => RefreshTrainingResultHistory());
@@ -365,6 +361,7 @@ public class UI_AdminMain : UIScreenBase
 
     public void UpdateUserList()
     {
+        CancelPlayerDrag(_draggedPlayer);
         RefreshParticipantPresentation();
         _user_list.Clear();
         _selected_room_player_list.Clear();
@@ -399,27 +396,21 @@ public class UI_AdminMain : UIScreenBase
         IReadOnlyList<RTCUserPeer> users,
         bool lobbyCompact)
     {
-        VisualElement group = null;
-        var playersPerRow = lobbyCompact ? 1 : 4;
-        for (var index = 0; index < users.Count; index++)
+        if (users.Count == 0)
+            return;
+
+        var group = new VisualElement();
+        group.AddToClassList(lobbyCompact ? "lobby-player-list" : "participant-grid-row");
+        target.Add(group);
+        foreach (var user in users)
         {
-            if (index % playersPerRow == 0)
-            {
-                group = new VisualElement();
-                group.style.flexDirection = FlexDirection.Row;
-                if (lobbyCompact)
-                    group.AddToClassList("lobby-player-row");
-                else
-                    group.AddToClassList("participant-grid-row");
-                target.Add(group);
-            }
-            if (users[index].UI?.Root != null)
-            {
-                users[index].UI.SetLobbyCompact(lobbyCompact);
-                users[index].UI.Root.EnableInClassList("lobby-player-card", lobbyCompact);
-                users[index].UI.Root.EnableInClassList("participant-tile", !lobbyCompact);
-                group.Add(users[index].UI.Root);
-            }
+            if (user.UI?.Root == null)
+                continue;
+
+            user.UI.SetLobbyCompact(lobbyCompact);
+            user.UI.Root.EnableInClassList("lobby-player-card", lobbyCompact);
+            user.UI.Root.EnableInClassList("participant-tile", !lobbyCompact);
+            group.Add(user.UI.Root);
         }
     }
 
@@ -439,8 +430,6 @@ public class UI_AdminMain : UIScreenBase
         {
             _participantsGridHost.Add(_selected_room_player_list);
             _selected_room_player_list.AddToClassList("participants-expanded-list");
-            _selected_room_player_list.mode = ScrollViewMode.Vertical;
-            _selected_room_player_list.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
             DisplayVisualElement(_participantsOverlay, true);
             _participantsOverlay.BringToFront();
             _participantsOverlay.Focus();
@@ -449,8 +438,6 @@ public class UI_AdminMain : UIScreenBase
         else
         {
             _selected_room_player_list.RemoveFromClassList("participants-expanded-list");
-            _selected_room_player_list.mode = _participantListMode;
-            _selected_room_player_list.horizontalScrollerVisibility = _participantListHorizontalVisibility;
             _participantListParent.Insert(
                 Math.Min(_participantListIndex, _participantListParent.childCount),
                 _selected_room_player_list);
@@ -507,14 +494,14 @@ public class UI_AdminMain : UIScreenBase
         if (!_participantFocusVisible)
         {
             _participantsTitle.text = $"{room.RoomName} 참가자 ({room.UserList.Count}명)";
-            _participantsHint.text = "참가자의 화면 또는 이름을 누르면 크게 볼 수 있습니다. · Esc: 축소";
+            _participantsHint.text = "화면이나 이름을 누르면 확대됩니다.    Esc: 축소";
             return;
         }
 
         _participantsTitle.text = $"{_focusedParticipant.UserName} 화면";
         _participantsHint.text =
-            $"{room.RoomName} · {Define.GetTrainingStateText(_focusedParticipant.TrainingState)} · " +
-            $"점수 {_focusedParticipant.Score} · Esc: 목록으로";
+            $"{room.RoomName}    {Define.GetTrainingStateText(_focusedParticipant.TrainingState)}    " +
+            $"점수 {_focusedParticipant.Score}    Esc: 목록으로";
         var texture = _focusedParticipant.VideoTexture;
         if (_focusedParticipantTexture != texture)
         {
@@ -537,19 +524,41 @@ public class UI_AdminMain : UIScreenBase
 
     public override void HideScreen()
     {
+        CancelPlayerDrag(_draggedPlayer);
         if (_participantsExpanded)
             SetParticipantsExpanded(false);
         base.HideScreen();
     }
 
-    public void BeginPlayerDrag(RTCUserPeer player)
+    public void BeginPlayerDrag(RTCUserPeer player, Vector2? pressPosition = null)
     {
+        CancelPlayerDrag(_draggedPlayer);
         if (_participantsExpanded)
-        {
-            CancelPlayerDrag(_draggedPlayer);
             return;
-        }
+
         _draggedPlayer = player;
+        if (player.UI.IsLobbyCompact)
+        {
+            var bounds = player.UI.Root.Q("screen").worldBound;
+            _dragOffset = (pressPosition ?? bounds.center) - bounds.position;
+            _dragCard = widgetUserItem.Instantiate();
+            _dragCard.name = "drag_card";
+            _dragCard.AddToClassList("lobby-player-card");
+            _dragCard.AddToClassList("is-dragging");
+            _dragCard.style.position = Position.Absolute;
+            _dragCard.style.width = bounds.width;
+            _dragCard.style.opacity = 0.72f;
+            _dragCard.pickingMode = PickingMode.Ignore;
+            _dragCard.Q("card").pickingMode = PickingMode.Ignore;
+            _dragCard.Q("screen").pickingMode = PickingMode.Ignore;
+            DisplayVisualElement(_dragCard.Q("details"), false);
+            DisplayVisualElement(_dragCard.Q("preview"), false);
+            DisplayVisualElement(_dragCard.Q("preview_status"), false);
+            var name = _dragCard.Q<Label>("label_compact_name");
+            name.text = player.UserName;
+            DisplayVisualElement(name, true);
+            Root.Add(_dragCard);
+        }
         SetAssignmentStatus(
             $"{player.UserName}님을 배정할 방으로 드래그하세요.",
             true);
@@ -561,6 +570,13 @@ public class UI_AdminMain : UIScreenBase
     {
         if (_draggedPlayer != player)
             return;
+
+        if (_dragCard != null)
+        {
+            var position = Root.WorldToLocal(panelPosition - _dragOffset);
+            _dragCard.style.left = position.x;
+            _dragCard.style.top = position.y;
+        }
 
         var roomItem = _roomItems.FirstOrDefault(item =>
             item.Room != null &&
@@ -586,35 +602,39 @@ public class UI_AdminMain : UIScreenBase
         if (_draggedPlayer != player)
             return;
 
-        string reason;
-        bool success;
-        var previousRoom = player.Room;
-        TrainingRoom destinationRoom = null;
+        CancelPlayerDrag(player);
         var roomItem = _roomItems.FirstOrDefault(item =>
             item.Room != null &&
             item.Root.worldBound.Contains(panelPosition));
         if (roomItem != null)
         {
-            destinationRoom = roomItem.Room;
-            success = RTCServer.Instance.TryAssignPlayerToRoom(
-                player,
-                roomItem.Room,
-                out reason);
+            MovePlayer(player, roomItem.Room);
         }
         else if (_button_lobby.worldBound.Contains(panelPosition))
         {
-            success = RTCServer.Instance.TryMovePlayerToLobby(
-                player,
-                out reason);
+            MovePlayer(player, null);
         }
         else
         {
-            success = false;
-            reason = "방 또는 대기실 위에 놓아야 합니다.";
+            SetAssignmentStatus("방 또는 대기실 위에 놓아야 합니다.", false);
         }
+    }
 
-        ClearDropHighlight();
-        _draggedPlayer = null;
+    public void MovePlayerToLobby(RTCUserPeer player)
+    {
+        if (player?.Room == null || player.Room != RTCServer.Instance.SelectedRoom)
+            return;
+
+        MovePlayer(player, null);
+    }
+
+    private void MovePlayer(RTCUserPeer player, TrainingRoom destinationRoom)
+    {
+        var previousRoom = player.Room;
+        string reason;
+        bool success = destinationRoom == null
+            ? RTCServer.Instance.TryMovePlayerToLobby(player, out reason)
+            : RTCServer.Instance.TryAssignPlayerToRoom(player, destinationRoom, out reason);
         if (success && previousRoom != destinationRoom)
             RecordAssignment(player, previousRoom, destinationRoom);
         SetAssignmentStatus(reason, success);
@@ -630,6 +650,8 @@ public class UI_AdminMain : UIScreenBase
             return;
         }
 
+        _dragCard?.RemoveFromHierarchy();
+        _dragCard = null;
         ClearDropHighlight();
         _draggedPlayer = null;
     }
@@ -733,14 +755,14 @@ public class UI_AdminMain : UIScreenBase
             row.AddToClassList("assignment-row");
             row.EnableInClassList("assignment-row-undone", entry.undone);
             var title = new Label(
-                $"{entry.playerName}  ·  " +
+                $"{entry.playerName}    " +
                 $"{GetRoomDisplayName(entry.fromRoom)} → " +
                 GetRoomDisplayName(entry.toRoom));
             title.AddToClassList("device-row-title");
             var meta = new Label(
                 entry.undone
-                    ? $"{entry.occurredAt}  ·  실행 취소됨"
-                    : $"{entry.occurredAt}  ·  실행 취소 가능");
+                    ? $"{entry.occurredAt}    실행 취소됨"
+                    : $"{entry.occurredAt}    실행 취소 가능");
             meta.AddToClassList("assignment-row-meta");
             row.Add(title);
             row.Add(meta);
@@ -876,11 +898,11 @@ public class UI_AdminMain : UIScreenBase
             row.AddManipulator(new Clickable(() =>
                 SelectDevice(capturedDeviceId)));
             var statusLabel = new Label(
-                $"{displayName}  ·  " +
+                $"{displayName}    " +
                 RTCDeviceRegistry.GetHealthText(health));
             statusLabel.AddToClassList("device-row-title");
             var metaLabel = new Label(
-                $"{assignedUser}  ·  {lastEvent}  ·  " +
+                $"{assignedUser}    {lastEvent}    " +
                 ShortId(device.fixedDeviceId));
             metaLabel.AddToClassList("device-row-meta");
             row.Add(statusLabel);

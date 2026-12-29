@@ -23,12 +23,31 @@ public class UI_SelectTraining : UIBase
 
     private void Start()
     {
+        ClientUIStyle.ConfigureDesktopCanvas(trainingSelectMenu.transform);
         EnableDifficultySelect(false);
 
-        foreach (var data in TrainingSetting.Data.TrainingDataList)
+        var trainings = TrainingSetting.Data.TrainingDataList;
+        var grid = buttonParent.GetComponent<GridLayoutGroup>();
+        var group = (RectTransform)buttonParent;
+        var title = (RectTransform)group.parent.Find("Image_Title");
+        title.anchorMin = title.anchorMax = new Vector2(0.5f, 1f);
+        title.anchoredPosition = Vector2.zero;
+        group.anchorMin = group.anchorMax = new Vector2(0.5f, 0.5f);
+        group.anchoredPosition = new Vector2(0, -70);
+        float width = group.rect.width;
+        float cellWidth = (width - grid.spacing.x * (trainings.Count - 1)) / trainings.Count;
+        grid.cellSize = new Vector2(cellWidth, grid.cellSize.y);
+        grid.childAlignment = TextAnchor.MiddleCenter;
+
+        foreach (var data in trainings)
         {
             var inst = Instantiate(buttonPrefab, buttonParent);
             inst.transform.localScale = Vector3.one;
+            inst.textName.enableAutoSizing = true;
+            inst.textName.fontSizeMin = 26;
+            inst.textName.fontSizeMax = 50;
+            inst.imageTraining.preserveAspect = true;
+            inst.imageTraining.rectTransform.sizeDelta = Vector2.one * (cellWidth - 36);
             inst.Init(data, OnClickTraining);
         }
 
@@ -48,6 +67,7 @@ public class UI_SelectTraining : UIBase
             foreach (var button in selectDifficultyButtons)
             {
                 button.imageTraining.sprite = _selectedData.TrainingImage;
+                button.imageTraining.preserveAspect = true;
             }
 
             textTrainingName.text = _selectedData.TrainingName;

@@ -87,7 +87,7 @@ public class UI_TrainingGuide : UIBase
         _textButton.text = "관리자가 훈련을 시작합니다";
         buttonGuide.onClick.RemoveAllListeners();
         buttonGuide.interactable = false;
-        Open();
+        Open(immediately: true);
     }
 
     public void OpenEndTraining(int score, System.Action onClosed)

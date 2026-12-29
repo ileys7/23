@@ -36,21 +36,14 @@
     margin-top: 3px;
 }
 
-.server-online-dot {
-    width: 10px;
-    height: 10px;
-    margin-right: 7px;
-    background-color: rgb(34, 197, 94);
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
-    border-bottom-left-radius: 5px;
-    border-bottom-right-radius: 5px;
-}
-
 .server-state,
 .server-ip {
     font-size: 15px;
     color: rgb(75, 85, 99);
+}
+
+.server-state {
+    color: rgb(21, 128, 61);
 }
 
 .server-ip {
@@ -188,6 +181,11 @@
     width: 510px;
 }
 
+.selected-column > .column-title {
+    margin-left: 0;
+    padding-left: 0;
+}
+
 .column-heading {
     min-height: 60px;
     flex-direction: row;
@@ -227,14 +225,58 @@
     padding: 10px;
 }
 
-.lobby-player-row {
+.lobby-player-list {
+    flex-shrink: 0;
+}
+
+.lobby-player-card {
+    width: 240px;
+    max-width: 100%;
     flex-shrink: 0;
     margin-bottom: 8px;
 }
 
-.lobby-player-card,
-.lobby-player-card > #card {
-    max-width: 100%;
+.lobby-player-card #screen {
+    height: 56px;
+    flex-direction: row;
+    padding-left: 15px;
+    padding-right: 15px;
+    background-color: white;
+    border-width: 1px;
+    border-color: rgb(213, 221, 232);
+    border-radius: 8px;
+    color: rgb(17, 24, 39);
+}
+
+#drag_handle {
+    display: none;
+    flex-shrink: 0;
+    margin-right: 14px;
+}
+
+.lobby-player-card #drag_handle {
+    display: flex;
+}
+
+.grip-line {
+    width: 14px;
+    height: 2px;
+    margin-top: 1px;
+    margin-bottom: 2px;
+    border-radius: 1px;
+    background-color: rgb(132, 147, 168);
+}
+
+.lobby-player-card:hover #screen,
+.lobby-player-card.is-dragging #screen {
+    background-color: rgb(239, 246, 255);
+    border-color: rgb(147, 180, 249);
+    color: rgb(37, 99, 235);
+}
+
+.lobby-player-card:hover .grip-line,
+.lobby-player-card.is-dragging .grip-line {
+    background-color: rgb(37, 99, 235);
 }
 
 .lobby-drop-button {
@@ -281,6 +323,7 @@
 .selected-room-section {
     display: none;
     flex-grow: 1;
+    min-height: 0;
 }
 
 .section-label {
@@ -777,19 +820,69 @@
     flex-basis: 0;
 }
 
-.participants-expanded-list .participant-grid-row {
+.selected-player-list {
+    min-height: 0;
+    flex-basis: 0;
+}
+
+.participant-grid-row {
+    flex-direction: row;
     flex-wrap: wrap;
     flex-shrink: 0;
+    width: 100%;
+}
+
+.participant-tile {
+    flex-shrink: 0;
+    width: 48%;
+    margin-right: 2%;
+    margin-bottom: 8px;
+}
+
+.participant-tile #screen {
+    height: 112px;
+    background-color: rgb(23, 36, 53);
+}
+
+.participant-tile #participant_metrics {
+    display: none;
+}
+
+.return-to-lobby {
+    flex-shrink: 0;
+    height: 28px;
+    margin: 0;
+    padding-left: 9px;
+    padding-right: 9px;
+    border-width: 0;
+    border-radius: 6px;
+    background-color: rgb(238, 242, 247);
+    color: rgb(55, 65, 81);
+    font-size: 14px;
+}
+
+.return-to-lobby:hover {
+    background-color: rgb(219, 234, 254);
+    color: rgb(30, 64, 175);
 }
 
 .participants-expanded-list .participant-tile {
+    width: 400px;
     margin-right: 12px;
     margin-bottom: 12px;
     max-width: 100%;
 }
 
-.participants-expanded-list .participant-tile > #card {
-    max-width: 100%;
+.participants-expanded-list .participant-tile #screen {
+    height: 225px;
+}
+
+.participants-expanded-list .participant-tile #participant_metrics {
+    display: flex;
+}
+
+.participants-expanded-list .participant-tile #participant_summary {
+    display: none;
 }
 
 .participants-empty {

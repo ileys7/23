@@ -23,11 +23,19 @@
 
 .room-detail-name {
     flex-grow: 1;
+    min-width: 0;
+    margin-left: 0;
+    padding-left: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-size: 28px;
     color: rgb(17, 24, 39);
 }
 
 .room-detail-state {
+    flex-shrink: 0;
+    margin-right: 0;
     padding-left: 12px;
     padding-right: 12px;
     padding-top: 5px;
@@ -42,6 +50,8 @@
 }
 
 .room-detail-training {
+    margin-left: 0;
+    padding-left: 0;
     margin-top: 7px;
     margin-bottom: 15px;
     font-size: 17px;
@@ -55,6 +65,8 @@
 
 .room-detail-metric {
     flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
     padding: 10px;
     margin-right: 8px;
     background-color: rgb(255, 255, 255);
@@ -94,6 +106,12 @@
 .training-action,
 .danger-action {
     flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
     height: 48px;
     border-top-width: 0;
     border-right-width: 0;

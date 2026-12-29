@@ -51,3 +51,30 @@ MonoBehaviour:
     _bgm: {fileID: 0}
     _trainingCount: 1
     _questionPerScore: 0
+  - _trainingType: 4
+    _scene:
+      sceneAsset: {fileID: 102900000, guid: db3a6543634417346b5af2e1509e5d41, type: 3}
+      sceneAssetGuidHex: db3a6543634417346b5af2e1509e5d41
+    _trainingName: "\uD654\uD22C \uAE30\uC5B5\uD558\uAE30"
+    _trainingImage: {fileID: 21300000, guid: 157498bed895c0f4a9e317beefd8be0b, type: 3}
+    _startMessage: "\uD654\uD22C \uADF8\uB9BC\uC758 \uC21C\uC11C\uB97C \uAE30\uC5B5\uD55C
+      \uB4A4 \u2018\uB2E4 \uC678\uC6E0\uC5B4\uC694\u2019\uB97C \uB204\uB974\uC138\uC694.\n\uADF8\uB9BC\uC774
+      \uC0AC\uB77C\uC9C0\uBA74 \uAE30\uC5B5\uD55C \uC21C\uC11C\uB300\uB85C \uC544\uB798
+      \uD654\uD22C\uB97C \uC120\uD0DD\uD558\uC138\uC694."
+    _startVoice: {fileID: 8300000, guid: 4398a67cd63fb5e40812c8ad8b8366c8, type: 3}
+    _bgm: {fileID: 0}
+    _trainingCount: 5
+    _questionPerScore: 1
+  - _trainingType: 5
+    _scene:
+      sceneAsset: {fileID: 102900000, guid: 348d21baf6c0ebe48900619b0c91b34f, type: 3}
+      sceneAssetGuidHex: 348d21baf6c0ebe48900619b0c91b34f
+    _trainingName: "\uD48D\uC120 \uD130\uB728\uB9AC\uAE30"
+    _trainingImage: {fileID: 21300000, guid: a060d5c92fdbef64aa6bb3650b52b7ac, type: 3}
+    _startMessage: "60\uCD08 \uB3D9\uC548 \uB098\uD0C0\uB098\uB294 \uD48D\uC120\uC744
+      \uC190\uC73C\uB85C \uD130\uB728\uB824 \uBCF4\uC138\uC694.\n\uD130\uB728\uB9B0
+      \uD48D\uC120\uC758 \uBE44\uC728\uC774 \uC810\uC218\uAC00 \uB429\uB2C8\uB2E4."
+    _startVoice: {fileID: 0}
+    _bgm: {fileID: 0}
+    _trainingCount: 1
+    _questionPerScore: 0

@@ -42,7 +42,7 @@ public class UI_TrainingGuide : UIBase
 #if UNITY_EDITOR
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space) && buttonGuide.interactable)
+        if (UnityEngine.InputSystem.Keyboard.current?.spaceKey.wasPressedThisFrame == true && buttonGuide.interactable)
         {
             buttonGuide.onClick.Invoke();
         }

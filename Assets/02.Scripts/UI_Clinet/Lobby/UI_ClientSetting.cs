@@ -32,7 +32,7 @@ public class UI_ClientSetting : UIBase
 #if UNITY_EDITOR
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (UnityEngine.InputSystem.Keyboard.current?.spaceKey.wasPressedThisFrame == true)
         {
             inputIP.text = "192.168.1.214";
         }

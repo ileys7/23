@@ -68,7 +68,8 @@ internal static class ClientUIStyle
         foreach (var module in eventSystem.GetComponents<UnityEngine.EventSystems.BaseInputModule>())
         {
             var moduleNamespace = module.GetType().Namespace ?? "";
-            if (moduleNamespace.StartsWith("Oculus.Interaction"))
+            if (moduleNamespace.StartsWith("Oculus.Interaction") ||
+                module is UnityEngine.EventSystems.StandaloneInputModule)
             {
                 module.enabled = false;
                 continue;
@@ -77,8 +78,9 @@ internal static class ClientUIStyle
         }
         if (!hasDesktopModule)
         {
-            var module = eventSystem.GetComponent<UnityEngine.EventSystems.StandaloneInputModule>();
-            if (module == null) module = eventSystem.gameObject.AddComponent<UnityEngine.EventSystems.StandaloneInputModule>();
+            var module = eventSystem.GetComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>();
+            if (module == null)
+                module = eventSystem.gameObject.AddComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>();
             module.enabled = true;
         }
 #endif

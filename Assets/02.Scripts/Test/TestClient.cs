@@ -14,7 +14,7 @@ public class TestClient : MonoBehaviour
     }
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.A))
+        if (UnityEngine.InputSystem.Keyboard.current?.aKey.wasPressedThisFrame == true)
         {
             Debug.Log("!!! START");
             RTCClient.Instance.UserName = "Test";
@@ -24,7 +24,7 @@ public class TestClient : MonoBehaviour
             RTCClient.Instance.StartClient(Camera.main, 0, "192.168.1.214");
         }
 
-        if (Input.GetKeyDown(KeyCode.S))
+        if (UnityEngine.InputSystem.Keyboard.current?.sKey.wasPressedThisFrame == true)
         {
             RTCClient.Instance.EnterRoom(RTCClient.Instance.RoomList[0].roomID);
         }

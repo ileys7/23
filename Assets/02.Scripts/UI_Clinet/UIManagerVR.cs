@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Oculus.Interaction;
 using UnityEngine;
 
 public class UIManagerVR : ObjectSingleton<UIManagerVR>
@@ -17,6 +18,18 @@ public class UIManagerVR : ObjectSingleton<UIManagerVR>
 
     private void Start()
     {
+        // Reuse each training panel's touch surface for hand and controller rays.
+        foreach (var touch in GetComponentsInChildren<PokeInteractable>(true))
+        {
+            if (touch.PointableElement is not PointableCanvas canvas ||
+                touch.SurfacePatch == null || touch.GetComponent<RayInteractable>() != null)
+                continue;
+
+            var ray = touch.gameObject.AddComponent<RayInteractable>();
+            ray.InjectAllRayInteractable(touch.SurfacePatch);
+            ray.InjectOptionalPointableElement(canvas);
+        }
+
         foreach (var ui in _uiDic)
         {
             ui.Value.Init();

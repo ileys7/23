@@ -1,5 +1,6 @@
 #if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.XR;
 
@@ -52,7 +53,8 @@ public sealed class DesktopTrainingTestController : MonoBehaviour
             DisableOculusInteractionBehaviours();
         }
 
-        if (Input.GetKeyDown(KeyCode.F1))
+        var keyboard = Keyboard.current;
+        if (keyboard?.f1Key.wasPressedThisFrame == true)
             _showPanel = !_showPanel;
 
         if (_training == null)
@@ -60,24 +62,24 @@ public sealed class DesktopTrainingTestController : MonoBehaviour
 
         if (_training == null)
         {
-            if (CanLaunchOfflineTraining())
+            if (keyboard != null && CanLaunchOfflineTraining())
             {
-                if (Input.GetKeyDown(KeyCode.F5)) LoadTraining("09.PicturePuzzle");
-                if (Input.GetKeyDown(KeyCode.F6)) LoadTraining("08.CupsAndBalls");
-                if (Input.GetKeyDown(KeyCode.F7)) LoadTraining("10.CleanWindow");
-                if (Input.GetKeyDown(KeyCode.F8)) LoadTraining("11.HwatuMemorize");
-                if (Input.GetKeyDown(KeyCode.F9)) LoadTraining("12.PoppingBalloon");
+                if (keyboard.f5Key.wasPressedThisFrame) LoadTraining("09.PicturePuzzle");
+                if (keyboard.f6Key.wasPressedThisFrame) LoadTraining("08.CupsAndBalls");
+                if (keyboard.f7Key.wasPressedThisFrame) LoadTraining("10.CleanWindow");
+                if (keyboard.f8Key.wasPressedThisFrame) LoadTraining("11.HwatuMemorize");
+                if (keyboard.f9Key.wasPressedThisFrame) LoadTraining("12.PoppingBalloon");
             }
             return;
         }
 
-        if (CanLaunchOfflineTraining())
+        if (keyboard != null && CanLaunchOfflineTraining())
         {
-            if (Input.GetKeyDown(KeyCode.F2))
+            if (keyboard.f2Key.wasPressedThisFrame)
                 _training.StartQuestionFromDesktopTest();
-            if (Input.GetKeyDown(KeyCode.P))
+            if (keyboard.pKey.wasPressedThisFrame)
                 _training.SetPaused(!_training.IsPaused);
-            if (Input.GetKeyDown(KeyCode.F3))
+            if (keyboard.f3Key.wasPressedThisFrame)
                 _training.EndTraining();
         }
 
@@ -188,48 +190,60 @@ public sealed class DesktopTrainingTestController : MonoBehaviour
 
     private void UpdateCamera(Camera camera)
     {
-        if (Input.GetMouseButton(1))
+        var mouse = Mouse.current;
+        if (mouse != null && mouse.rightButton.isPressed)
         {
-            float yaw = Input.GetAxis("Mouse X") * LookSpeed;
-            float pitch = -Input.GetAxis("Mouse Y") * LookSpeed;
+            var delta = mouse.delta.ReadValue() * (LookSpeed * 0.1f);
+            float yaw = delta.x;
+            float pitch = -delta.y;
             camera.transform.Rotate(Vector3.up, yaw, Space.World);
             camera.transform.Rotate(Vector3.right, pitch, Space.Self);
         }
 
-        Vector3 input = new Vector3(Input.GetAxisRaw("Horizontal"), 0f, Input.GetAxisRaw("Vertical"));
-        float vertical = 0f;
-        if (Input.GetKey(KeyCode.E)) vertical += 1f;
-        if (Input.GetKey(KeyCode.Q)) vertical -= 1f;
+        var keyboard = Keyboard.current;
+        if (keyboard == null)
+            return;
 
-        Vector3 movement = camera.transform.right * input.x
-            + Vector3.ProjectOnPlane(camera.transform.forward, Vector3.up).normalized * input.z
+        float horizontal = (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1f : 0f)
+            - (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed ? 1f : 0f);
+        float forward = (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1f : 0f)
+            - (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? 1f : 0f);
+        float vertical = keyboard.eKey.ReadValue() - keyboard.qKey.ReadValue();
+
+        Vector3 movement = camera.transform.right * horizontal
+            + Vector3.ProjectOnPlane(camera.transform.forward, Vector3.up).normalized * forward
             + Vector3.up * vertical;
         camera.transform.position += movement * (MoveSpeed * Time.unscaledDeltaTime);
     }
 
     private void UpdateInteraction(Camera camera)
     {
-        if (Input.GetMouseButtonDown(0) && !IsMouseOverPanel())
+        var mouse = Mouse.current;
+        if (mouse == null)
+            return;
+
+        var position = mouse.position.ReadValue();
+        if (mouse.leftButton.wasPressedThisFrame && !IsMouseOverPanel(position))
         {
             if (_training is TrainingReachScene reach)
-                reach.SelectWithMouse(camera.ScreenPointToRay(Input.mousePosition));
+                reach.SelectWithMouse(camera.ScreenPointToRay(position));
             else
-                BeginGrab(camera);
+                BeginGrab(camera, position);
         }
 
-        if (_grabbed != null && Input.GetMouseButton(0))
-            Drag(camera);
+        if (_grabbed != null && mouse.leftButton.isPressed)
+            Drag(camera, position);
 
-        if (_grabbed is WaterSpray spray && Input.GetKeyDown(KeyCode.F))
+        if (_grabbed is WaterSpray spray && Keyboard.current?.fKey.wasPressedThisFrame == true)
             spray.SprayFromDesktopTest();
 
-        if (_grabbed != null && Input.GetMouseButtonUp(0))
+        if (_grabbed != null && mouse.leftButton.wasReleasedThisFrame)
             EndGrab();
     }
 
-    private void BeginGrab(Camera camera)
+    private void BeginGrab(Camera camera, Vector2 position)
     {
-        Ray ray = camera.ScreenPointToRay(Input.mousePosition);
+        Ray ray = camera.ScreenPointToRay(position);
         if (!Physics.Raycast(ray, out RaycastHit hit, RayDistance, ~0, QueryTriggerInteraction.Collide))
             return;
 
@@ -256,9 +270,9 @@ public sealed class DesktopTrainingTestController : MonoBehaviour
         _grabbed.DesktopSelect();
     }
 
-    private void Drag(Camera camera)
+    private void Drag(Camera camera, Vector2 position)
     {
-        Ray ray = camera.ScreenPointToRay(Input.mousePosition);
+        Ray ray = camera.ScreenPointToRay(position);
         if (_dragPlane.Raycast(ray, out float distance))
             _grabbed.transform.position = ray.GetPoint(distance) + _dragOffset;
     }
@@ -280,12 +294,12 @@ public sealed class DesktopTrainingTestController : MonoBehaviour
             released.DesktopUnselect();
     }
 
-    private bool IsMouseOverPanel()
+    private bool IsMouseOverPanel(Vector2 position)
     {
         if (!_showPanel)
             return false;
 
-        Vector2 guiMouse = new Vector2(Input.mousePosition.x, Screen.height - Input.mousePosition.y);
+        Vector2 guiMouse = new Vector2(position.x, Screen.height - position.y);
         return PanelRect.Contains(guiMouse);
     }
 

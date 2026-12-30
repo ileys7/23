@@ -121,10 +121,12 @@ public class RTCClient : RTCClient<RTCRemotePeer>
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Return))
+#if UNITY_EDITOR || UNITY_STANDALONE
+        if (UnityEngine.InputSystem.Keyboard.current?.enterKey.wasPressedThisFrame == true)
         {
             StartClient();
         }
+#endif
 
         RefreshLocalTrainingState();
 

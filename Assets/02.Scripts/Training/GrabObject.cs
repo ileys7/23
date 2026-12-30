@@ -1,7 +1,7 @@
 ﻿using Oculus.Interaction;
+using Oculus.Interaction.Grab;
 using Oculus.Interaction.HandGrab;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class GrabObjectBase : MonoBehaviour
 {
@@ -21,7 +21,19 @@ public class GrabObjectBase : MonoBehaviour
     protected virtual void Awake()
     {
         _grabbable = GetComponent<Grabbable>();
-        _handGrabInteractables = GetComponentsInChildren<HandGrabInteractable>();
+        _handGrabInteractables = GetComponentsInChildren<HandGrabInteractable>(true);
+
+        // Let either hand grab at the contact point without matching a recorded
+        // pose. The spray trigger has separate poses for operating the nozzle.
+        if (_handGrabInteractables.Length == 0 || _handGrabInteractables[0].HandGrabPoses.Count == 0)
+            return;
+
+        var grip = _handGrabInteractables[0];
+        grip.HandGrabPoses.Clear();
+        grip.HandAlignment = HandAlignType.None;
+        grip.InjectSupportedGrabTypes(GrabTypeFlags.All);
+        for (int i = 1; i < _handGrabInteractables.Length; i++)
+            _handGrabInteractables[i].enabled = false;
     }
 
     private void OnEnable()

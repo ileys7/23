@@ -1,11 +1,7 @@
-﻿using UnityEngine;
-using UnityEngine.UIElements;
+﻿using UnityEngine.UIElements;
 
 public class Widget_RoomItem : UIWidgetBase
 {
-    private readonly Color selectedColor = new Color(1f, 1f, 0f);
-    private readonly Color unSelectedColor = new Color(0f, 0f, 0f, 0f);
-
     private Button _button_menu;
     private Label _label_name;
     private Label _label_training;
@@ -13,8 +9,6 @@ public class Widget_RoomItem : UIWidgetBase
     private Label _label_user_num;
     private Label _label_readiness;
     private TrainingRoom _room;
-    private bool _selected;
-    private bool _dropHighlighted;
 
     public TrainingRoom Room => _room;
 
@@ -43,38 +37,18 @@ public class Widget_RoomItem : UIWidgetBase
 
     public void SetSelect(bool select)
     {
-        _selected = select;
-        ApplyBorderColor();
+        _button_menu.EnableInClassList("room-card-selected", select);
     }
 
     public void SetDropHighlight(bool highlighted)
     {
-        _dropHighlighted = highlighted;
-        ApplyBorderColor();
+        _button_menu.EnableInClassList("room-card-drop", highlighted);
     }
 
     public void Dispose()
     {
         if (_room != null)
             _room.onRoomInfoChanged -= UpdateRoomInfo;
-    }
-
-    private void ApplyBorderColor()
-    {
-        var color = _dropHighlighted
-            ? new Color(0.1f, 1f, 0.25f)
-            : _selected
-                ? selectedColor
-                : unSelectedColor;
-        _button_menu.style.borderTopColor = new StyleColor(color);
-        _button_menu.style.borderBottomColor = new StyleColor(color);
-        _button_menu.style.borderLeftColor = new StyleColor(color);
-        _button_menu.style.borderRightColor = new StyleColor(color);
-        var width = _dropHighlighted ? 8f : 5f;
-        _button_menu.style.borderTopWidth = width;
-        _button_menu.style.borderBottomWidth = width;
-        _button_menu.style.borderLeftWidth = width;
-        _button_menu.style.borderRightWidth = width;
     }
 
     private void UpdateRoomInfo()

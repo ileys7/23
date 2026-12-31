@@ -224,7 +224,12 @@ public abstract class TrainingSceneBase : MonoBehaviour
         _isEnding = true;
         _progressQuestion = false;
 
-        PlaySound(GlobalSetting.Data.EndAudio);
+        // The administrator can return to the lobby in the same frame.
+        var announcement = SoundManager.Instance.PlaySound(
+            GlobalSetting.Data.EndAudio, _player.CenterCamera.transform.position, 1f);
+        if (announcement != null)
+            DontDestroyOnLoad(announcement.gameObject);
+
         OnEndTraining();
 
         if (returnToWaitingScene)
